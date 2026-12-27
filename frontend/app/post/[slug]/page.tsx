@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -62,10 +63,10 @@ export default async function PostDetailsPage({ params }: PageProps) {
   if (!post) notFound();
 
   return (
-    <article className={styles.article}>
+    <article className={`story-page story-frame story-body ${styles.article}`}>
       <div className={styles.articleColumn}>
         <Link href="/post" className={styles.back}>
-          <span aria-hidden="true">←</span> До блогу
+          <ArrowLeft size={16} aria-hidden="true" /> До блогу
         </Link>
         <header className={styles.articleHeader}>
           {post.categories.length > 0 && (

@@ -3,12 +3,6 @@
   gap: clamp(1.75rem, 4vw, 3.5rem);
 }
 
-.masthead {
-  padding-block: clamp(1rem, 3vw, 2.5rem) 1.5rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.masthead h1,
 .articleHeader h1,
 .cardCopy h2,
 .prose :is(h2, h3, h4, h5, h6) {
@@ -19,21 +13,11 @@
   overflow-wrap: anywhere;
 }
 
-.masthead h1 {
-  font-size: clamp(3.25rem, 7.6vw, 7rem);
-}
-
-.masthead p,
 .excerpt,
 .empty {
   color: var(--muted);
   line-height: 1.6;
   overflow-wrap: anywhere;
-}
-
-.masthead p {
-  margin-top: 0.7rem;
-  font-size: clamp(1rem, 1.5vw, 1.2rem);
 }
 
 .featured,
@@ -54,7 +38,7 @@
   aspect-ratio: 4 / 3;
   border: 1px solid var(--line);
   border-radius: 0.45rem;
-  background-color: #f4e8f1;
+  background-color: #eee6d7;
 }
 
 .thumbnail img {
@@ -197,7 +181,7 @@
 
 .cover,
 .inlineImage {
-  background: #f4e8f1;
+  background: #eee6d7;
   border-radius: 0.65rem;
   overflow: hidden;
 }
@@ -260,7 +244,7 @@
 .prose blockquote {
   padding: 0.75rem 1rem;
   border-inline-start: 3px solid var(--peach);
-  background: #f4e8f1;
+  background: #eee6d7;
   font-family: var(--display);
   font-size: 1.15em;
 }

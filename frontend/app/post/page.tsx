@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import StoryHero, { storyArt } from "../../components/StoryHero";
 import PostByline from "./PostByline";
 import { getPosts, postExcerpt, postTitle, type PostSummary } from "./posts";
 import styles from "./blog.module.css";
@@ -24,7 +25,7 @@ function PostCard({ post, featured = false }: { post: PostSummary; featured?: bo
             src={post.cover.url}
             alt=""
             fill
-            preload={featured}
+            loading="lazy"
             sizes={featured ? "(max-width: 700px) 95vw, 52vw" : "160px"}
           />
         </div>
@@ -47,23 +48,22 @@ export default async function BlogPage() {
   const remainingPosts = posts.filter((post) => post !== featured);
 
   return (
-    <div className={styles.blog}>
-      <header className={styles.masthead}>
-        <h1>Блог UaRP</h1>
-        <p>Поради для гравців і матеріали українськомовної рольової спільноти.</p>
-      </header>
-
-      {featured && <PostCard post={featured} featured />}
-      {remainingPosts.length > 0 && (
-        <ul className={styles.postList} aria-label="Статті блогу">
-          {remainingPosts.map((post) => (
-            <li key={post._id}><PostCard post={post} /></li>
-          ))}
-        </ul>
-      )}
-      {posts.length === 0 && (
-        <p className={styles.empty}>У блозі ще немає опублікованих матеріалів.</p>
-      )}
+    <div className="story-page">
+      <StoryHero artwork={storyArt.journal} title="Блог UaRP"
+        intro="Поради для гравців і матеріали українськомовної рольової спільноти." />
+      <div className={`story-frame story-body ${styles.blog}`}>
+        {featured && <PostCard post={featured} featured />}
+        {remainingPosts.length > 0 && (
+          <ul className={styles.postList} aria-label="Статті блогу">
+            {remainingPosts.map((post) => (
+              <li key={post._id}><PostCard post={post} /></li>
+            ))}
+          </ul>
+        )}
+        {posts.length === 0 && (
+          <p className={styles.empty}>У блозі ще немає опублікованих матеріалів.</p>
+        )}
+      </div>
     </div>
   );
 }

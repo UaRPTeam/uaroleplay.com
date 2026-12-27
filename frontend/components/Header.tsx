@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { telegramChannel } from "../community";
@@ -33,7 +34,7 @@ export default function Header() {
           ))}
         </nav>
         <a className="site-telegram" href={telegramChannel}>
-          Telegram <span aria-hidden="true">↗</span>
+          Telegram <ArrowUpRight aria-hidden="true" />
         </a>
       </div>
     </header>

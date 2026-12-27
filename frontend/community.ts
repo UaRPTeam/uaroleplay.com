@@ -1,1 +1,1 @@
-export const telegramChannel = "https://t.me/poshuk_ukrroleplay";
+export const telegramChannel = "https://telegram.me/poshuk_ukrroleplay";

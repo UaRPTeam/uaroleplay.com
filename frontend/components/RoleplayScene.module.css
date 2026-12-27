@@ -2,7 +2,7 @@
   border: 1px solid var(--line);
   border-radius: 0.65rem;
   padding: clamp(1.25rem, 3.5vw, 2rem);
-  background: #f4e8f1;
+  background: #eee5d3;
 }
 
 .location {
@@ -40,7 +40,7 @@
 }
 
 .choices button:hover {
-  background: #f8f0fa;
+  background: #faf2e1;
 }
 
 .choices button[aria-pressed="true"] {

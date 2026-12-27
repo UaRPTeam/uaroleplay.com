@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import Brand from "./Brand";
 import { telegramChannel } from "../community";
@@ -9,8 +10,10 @@ export default function Footer() {
         <Brand />
         <p>Спільнота українськомовних текстових рольових ігор</p>
         <nav aria-label="Посилання спільноти">
+          <Link href="/catalog">Каталог</Link>
           <Link href="/post">Блог</Link>
-          <a href={telegramChannel}>Telegram <span aria-hidden="true">↗</span></a>
+          <Link href="/contacts">Контакти</Link>
+          <a href={telegramChannel}>Telegram <ArrowUpRight aria-hidden="true" /></a>
         </nav>
       </div>
     </footer>

@@ -1,33 +1,70 @@
+import { ArrowDown, ArrowRight, Feather, MessagesSquare, NotebookPen } from "lucide-react";
+import Link from "next/link";
+import RoleplayScene from "../../components/RoleplayScene";
+import StoryHero, { storyArt } from "../../components/StoryHero";
+import styles from "../community-pages.module.css";
+
 export const metadata = {
-  title: "Про UaRP | Текстові рольові ігри",
-  description: "Простір для україномовних рольовиків, спільних історій та пошуку співролів.",
+  title: "Що таке текстові рольові ігри? | UaRP",
+  description: "Як працюють текстові рольові ігри, що таке хід і як почати грати українською.",
 };
+
+const fundamentals = [
+  { Icon: NotebookPen, title: "Твій персонаж", copy: "Вигадай героя й вирішуй, як він говорить, чого прагне та як реагує на події." },
+  { Icon: Feather, title: "Твій хід", copy: "Опиши репліку, дію чи думку персонажа. Одного короткого абзацу може бути достатньо." },
+  { Icon: MessagesSquare, title: "Спільна сцена", copy: "Співгравці відповідають за своїх персонажів. Наступні ходи разом змінюють перебіг історії." },
+];
+
+const questions = [
+  { question: "Чи потрібен досвід?", answer: "Можна почати з короткої сцени. Запитай співгравців, якого темпу й обсягу ходів вони очікують." },
+  { question: "Де грають?", answer: "Грати можна в приватному чаті зі співролом або в групі зі своїм світом і правилами." },
+  { question: "Про що домовитися перед грою?", answer: "Узгодьте жанр, темп відповідей і теми, яких варто уникати. Залишайте одне одному можливість вирішувати, що роблять ваші персонажі." },
+];
 
 export default function AboutPage() {
   return (
-    <main className="max-w-[1440px] mx-auto py-12 px-4">
-      <h1 className="text-3xl font-bold mb-6">Ласкаво просимо до UaRP</h1>
-      <p className="mb-4">
-        Вітаємо у <strong>UaRP</strong> — домівці для тих, хто творить історії.
-        Платформа створена як зручний майданчик для українськомовних рольовиків:
-        місце, де можна писати, грати, знаходити співролів і надихатися новими
-        сюжетами.
-      </p>
-      <p>
-        Тут ви знайдете матеріали про текстові рольові ігри українською:
-        пояснення для новачків, поради щодо створення персонажів, рекомендації
-        для гри в командах, приклади жанрів та стилів рольовок. Ми збираємо
-        корисні гіди, відповіді на часті запитання та досвід спільноти, щоб
-        допомогти вам зануритися у світ ТРІ комфортно та натхненно.
-      </p>
+    <div className="story-page">
+      <StoryHero artwork={storyArt.grotto} title="Що таке текстова рольова?"
+        intro="Це спільна історія, яку ви пишете від імені своїх персонажів, хід за ходом.">
+        <a className="story-button story-button--outline" href="#roleplay-example">
+          Побачити приклад <ArrowDown aria-hidden="true" />
+        </a>
+      </StoryHero>
+      <div className="story-frame story-body">
+        <section aria-labelledby="fundamentals">
+          <h2 className="story-title" id="fundamentals">Як це працює</h2>
+          <div className={styles.fundamentals}>
+            {fundamentals.map(({ Icon, title, copy }) => (
+              <section key={title}>
+                <Icon aria-hidden="true" />
+                <h3>{title}</h3>
+                <p>{copy}</p>
+              </section>
+            ))}
+          </div>
+        </section>
 
-      <p>
-        UaRP створено для того, щоб об’єднати українськомовних рольовиків та
-        дати можливість знаходити співролів, відкривати нові ігри та розвивати
-        власні історії у дружньому середовищі. Ми хочемо зробити простір ТРІ
-        доступним, зручним і живим — для тих, хто тільки починає, і для тих, хто
-        вже давно у грі.
-      </p>
-    </main>
+        <section className={styles.example} id="roleplay-example" aria-labelledby="example-title">
+          <div>
+            <h2 className="story-title" id="example-title">Одна сцена.<br />Два співавтори.</h2>
+            <p className="story-lead">У книгарні Міра отримує дивного листа. Зроби хід за неї та подивись, як книгар відповість.</p>
+          </div>
+          <RoleplayScene />
+        </section>
+
+        <section className={styles.example} aria-labelledby="questions-title">
+          <h2 className="story-title" id="questions-title">Перед першою грою</h2>
+          <div className={styles.questions}>
+            {questions.map(({ question, answer }) => (
+              <details key={question}>
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+            <Link href="/catalog" className="story-inline-link">Знайти рольову групу <ArrowRight aria-hidden="true" /></Link>
+          </div>
+        </section>
+      </div>
+    </div>
   );
 }
