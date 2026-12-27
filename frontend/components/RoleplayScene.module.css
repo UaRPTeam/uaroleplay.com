@@ -28,26 +28,6 @@
   font-weight: 750;
 }
 
-.choices button {
-  min-height: 44px;
-  cursor: pointer;
-  border: 1px solid var(--purple);
-  border-radius: 0.4rem;
-  padding: 0.55rem 0.75rem;
-  background: var(--paper);
-  font-size: 0.875rem;
-  font-weight: 650;
-}
-
-.choices button:hover {
-  background: #faf2e1;
-}
-
-.choices button[aria-pressed="true"] {
-  background: var(--purple);
-  color: white;
-}
-
 .turn {
   display: grid;
   gap: 0.65rem;
@@ -61,4 +41,26 @@
   display: block;
   color: var(--purple);
   font-size: 0.8rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .turn p {
+    animation: turn-enter 240ms ease-out both;
+  }
+
+  .turn p + p {
+    animation-delay: 90ms;
+  }
+}
+
+@keyframes turn-enter {
+  from {
+    opacity: 0;
+    translate: 0 0.3rem;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }

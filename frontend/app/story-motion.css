@@ -1,0 +1,75 @@
+@media (prefers-reduced-motion: no-preference) {
+  .story-page {
+    --story-motion-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  .story-hero[data-story-entrance] .story-hero__art {
+    animation: uarp-hero-art 950ms var(--story-motion-ease);
+  }
+
+  .story-hero[data-story-entrance] .story-hero__copy > * {
+    animation: uarp-rise 520ms var(--story-motion-ease) both;
+  }
+
+  .story-hero[data-story-entrance] .story-hero__copy > h1 {
+    animation-delay: 55ms;
+  }
+
+  .story-hero[data-story-entrance] .story-hero__intro {
+    animation-delay: 115ms;
+  }
+
+  .story-hero[data-story-entrance] .story-actions {
+    animation-delay: 175ms;
+  }
+
+  .story-hero[data-story-entrance] .story-actions:focus-within {
+    animation: none;
+  }
+
+  [data-story-motion="waiting"]:not(:focus-within) {
+    opacity: 0;
+  }
+
+  [data-story-motion="entering"]:not(:focus-within) {
+    animation: uarp-rise 480ms var(--story-motion-ease) both;
+  }
+
+  [data-story-reveal="art"][data-story-motion="entering"]:not(:focus-within) {
+    animation: uarp-uncover 660ms var(--story-motion-ease) both;
+  }
+
+  .story-button,
+  .story-inline-link {
+    transition: background-color 160ms ease, color 160ms ease;
+  }
+}
+
+@keyframes uarp-rise {
+  from {
+    opacity: 0;
+    translate: 0 0.7rem;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes uarp-uncover {
+  from {
+    clip-path: inset(8% 0 12% round 0.55rem);
+    opacity: 0;
+  }
+
+  to {
+    clip-path: inset(0 round 0.55rem);
+    opacity: 1;
+  }
+}
+
+@keyframes uarp-hero-art {
+  from { scale: 1.035; }
+  to { scale: 1; }
+}

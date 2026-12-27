@@ -9,24 +9,29 @@ export const storyArt = {
   journal: "/images/story/candlelit-journal.webp",
 } as const;
 
-export default function StoryHero({ artwork, title, intro, label, children, expansive = false }: {
+export default function StoryHero({
+  artwork, artworkAlt = "", title, intro, label, details, children, animate = true,
+}: {
   artwork: string;
+  artworkAlt?: string;
   title: string;
-  intro: string;
+  intro?: string;
   label?: string;
+  details?: ReactNode;
   children?: ReactNode;
-  expansive?: boolean;
+  animate?: boolean;
 }) {
   return (
-    <header className={`story-hero${expansive ? " story-hero--expansive" : ""}`}>
+    <header className="story-hero" data-story-entrance={animate ? "" : undefined}>
       <div className="story-hero__backdrop">
-        <Image src={artwork} fill sizes="100vw" alt="" preload className="story-hero__art" />
+        <Image src={artwork} fill sizes="100vw" alt={artworkAlt} preload className="story-hero__art" />
       </div>
       <div className="story-frame story-hero__inner">
         <div className="story-hero__copy">
           {label && <p className="story-hero__label">{label}</p>}
           <h1>{title}</h1>
-          <p className="story-hero__intro">{intro}</p>
+          {intro && <p className="story-hero__intro">{intro}</p>}
+          {details}
           {children && <div className="story-actions">{children}</div>}
         </div>
       </div>

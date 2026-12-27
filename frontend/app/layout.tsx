@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./story.css";
+import "./story-motion.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { publicPageMetadata } from "../lib/site-metadata";

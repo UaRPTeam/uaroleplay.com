@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import RoleplayScene from "../components/RoleplayScene";
 import StoryHero, { storyArt } from "../components/StoryHero";
+import StoryReveal from "../components/StoryReveal";
 import { telegramChannel } from "../community";
 import styles from "./home.module.css";
 
@@ -35,30 +36,29 @@ export default function Home() {
         title="Історії, які пишемо разом"
         label="Текстові рольові ігри українською"
         intro="Вигадуй персонажів, розігруй сцени у чаті й знаходь людей, з якими захочеться написати наступний хід."
-        expansive
       >
         <Link href="/catalog" className="story-button"><Compass aria-hidden="true" /> Знайти рольову</Link>
         <a href="#try-roleplay" className="story-button story-button--outline">Спробувати хід <ArrowDown aria-hidden="true" /></a>
       </StoryHero>
 
-      <div className={`story-frame ${styles.sections}`}>
+      <StoryReveal className={`story-frame ${styles.sections}`}>
         <section className={styles.sceneSection} id="try-roleplay" aria-labelledby="play-title">
-          <figure className={styles.sceneArt}>
+          <figure className={styles.sceneArt} data-story-reveal="art">
             <Image src={storyArt.bookshop} alt="Книгар-коториба передає Мірі запечатаний лист" fill
               sizes="(max-width: 760px) 92vw, 52vw" />
           </figure>
           <div className={styles.sceneCopy}>
-            <h2 id="play-title" className="story-title">Як грати словами?</h2>
+            <h2 id="play-title" className="story-title" data-story-reveal="rise">Як грати словами?</h2>
             <p className="story-lead">Кожен пише за свого персонажа. Ти вирішуєш, що зробить Міра, а співавтор підхоплює сцену.</p>
             <RoleplayScene />
           </div>
         </section>
 
         <section aria-labelledby="destinations-title">
-          <h2 id="destinations-title" className="story-title">Знайди свою наступну історію</h2>
+          <h2 id="destinations-title" className="story-title" data-story-reveal="rise">Знайди свою наступну історію</h2>
           <div className={styles.destinations}>
             {destinations.map(({ href, image, Icon, title, description, action }) => (
-              <article key={href} className={styles.destination}>
+              <article key={href} className={styles.destination} data-story-reveal="art">
                 <Image src={image} fill alt="" sizes="(max-width: 680px) 92vw, 50vw" />
                 <div className={styles.destinationBody}>
                   <Icon className={styles.destinationIcon} aria-hidden="true" />
@@ -73,7 +73,7 @@ export default function Home() {
 
         <section aria-labelledby="start-title">
           <div className={styles.stepsHeading}>
-            <h2 id="start-title" className="story-title">З чого почати</h2>
+            <h2 id="start-title" className="story-title" data-story-reveal="rise">З чого почати</h2>
             <Link href="/about" className="story-inline-link">Докладніше про текстові рольові <ArrowRight aria-hidden="true" /></Link>
           </div>
           <ol className={styles.steps}>
@@ -89,12 +89,12 @@ export default function Home() {
 
         <section className={styles.community} aria-labelledby="community-title">
           <div>
-            <h2 id="community-title" className="story-title">Шукаєш співролів?</h2>
+            <h2 id="community-title" className="story-title" data-story-reveal="rise">Шукаєш співролів?</h2>
             <p>У Telegram UaRP можна подати анкету, знайти співгравців або запросити людей у свою рольову.</p>
           </div>
           <a className="story-button" href={telegramChannel}><Send aria-hidden="true" /> Відкрити канал UaRP <ArrowUpRight aria-hidden="true" /></a>
         </section>
-      </div>
+      </StoryReveal>
     </div>
   );
 }

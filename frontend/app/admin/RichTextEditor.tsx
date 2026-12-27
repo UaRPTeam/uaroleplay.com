@@ -1,5 +1,6 @@
 "use client";
 
+import { FormButton, FormInput } from "../../components/forms/controls";
 import { EditorContent, Mark, useEditor, useEditorState, type ChainedCommands } from "@tiptap/react";
 import { Image } from "@tiptap/extension-image";
 import { StarterKit } from "@tiptap/starter-kit";
@@ -60,7 +61,7 @@ export default function RichTextEditor({
       <h2 id="post-body-label">Текст статті</h2>
       <div className={styles.toolbar} role="group" aria-label="Форматування тексту">
         {tools.map((tool, index) => (
-          <button
+          <FormButton tone="quiet"
             key={tool.active}
             type="button"
             aria-pressed={active?.[index] ?? false}
@@ -68,33 +69,32 @@ export default function RichTextEditor({
             onClick={() => editor && tool.run(editor.chain().focus()).run()}
           >
             {tool.label}
-          </button>
+          </FormButton>
         ))}
-        <button
+        <FormButton tone="quiet"
           type="button"
           aria-expanded={link !== null}
           disabled={!editor}
           onClick={() => setLink(link === null ? editor?.getAttributes("link").href ?? "" : null)}
         >
           Посилання
-        </button>
+        </FormButton>
       </div>
       {link !== null && (
         <div className={styles.linkEditor}>
-          <input aria-label="Адреса посилання" inputMode="url" value={link} onChange={(event) => setLink(event.target.value)} />
-          <button
-            className={styles.button}
+          <FormInput aria-label="Адреса посилання" inputMode="url" value={link} onChange={(event) => setLink(event.target.value)} />
+          <FormButton
             type="button"
             disabled={!isSafeLink(link.trim())}
             onClick={() => {
               editor?.chain().focus().extendMarkRange("link").setLink({ href: link.trim() }).run();
               setLink(null);
             }}
-          >Застосувати</button>
-          <button className={styles.button} type="button" onClick={() => {
+          >Застосувати</FormButton>
+          <FormButton type="button" onClick={() => {
             editor?.chain().focus().extendMarkRange("link").unsetLink().run();
             setLink(null);
-          }}>Прибрати посилання</button>
+          }}>Прибрати посилання</FormButton>
         </div>
       )}
       <EditorContent className={styles.editorContent} editor={editor} />

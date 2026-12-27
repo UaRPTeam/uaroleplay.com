@@ -1,7 +1,10 @@
+import { FormButton, FormInput } from "../../components/forms/controls";
+import FormSelect from "../../components/forms/FormSelect";
 import { ArrowDown, ArrowRight, ArrowUpRight, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import StoryHero, { storyArt } from "../../components/StoryHero";
+import StoryReveal from "../../components/StoryReveal";
 import { telegramChannel } from "../../community";
 import { ageLimits, genres, platforms, recruitmentLabels, searchGroups, type Group } from "./groups";
 import styles from "./catalog.module.css";
@@ -57,23 +60,6 @@ function GroupCard({ group }: { group: Group }) {
   );
 }
 
-function FilterSelect({ name, label, value, options }: {
-  name: string;
-  label: string;
-  value: string;
-  options: Record<string, string>;
-}) {
-  return (
-    <label className={styles.field}>
-      {label}
-      <select name={name} defaultValue={value}>
-        <option value="">Усі варіанти</option>
-        {Object.entries(options).map(([key, text]) => <option key={key} value={key}>{text}</option>)}
-      </select>
-    </label>
-  );
-}
-
 export default async function CatalogPage({ searchParams }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
@@ -82,21 +68,22 @@ export default async function CatalogPage({ searchParams }: {
 
   return (
     <div className="story-page">
-      <StoryHero artwork={storyArt.atlas} title="Каталог рольових груп"
+      <StoryHero animate={!filtered} artwork={storyArt.atlas} title="Каталог рольових груп"
         intro="Знайди спільноту для текстової гри українською. Обирай за жанром, платформою та віком.">
         <a href="#catalog-results" className="story-button story-button--outline">До пошуку ігор <ArrowDown aria-hidden="true" /></a>
       </StoryHero>
-      <div className="story-frame story-body">
+      <StoryReveal className="story-frame story-body">
         <section aria-labelledby="catalog-results-title" id="catalog-results" className={styles.directory}>
-          <form action="/catalog" method="get" className={styles.filters} role="search" aria-label="Пошук рольових груп">
+          <form key={JSON.stringify([q, genre, platform, age])} action="/catalog" method="get"
+            className={styles.filters} role="search" aria-label="Пошук рольових груп">
             <label className={styles.field}>
               Пошук
-              <input type="search" name="q" defaultValue={q} maxLength={100} placeholder="Назва або опис гри" />
+              <FormInput type="search" name="q" defaultValue={q} maxLength={100} placeholder="Назва або опис гри" />
             </label>
-            <FilterSelect name="genre" label="Жанр" value={genre} options={genres} />
-            <FilterSelect name="platform" label="Платформа" value={platform} options={platforms} />
-            <FilterSelect name="age" label="Вікове обмеження" value={age} options={ageLimits} />
-            <button type="submit" className={styles.primary}><Search aria-hidden="true" /> Знайти групи</button>
+            <FormSelect name="genre" label="Жанр" initialValue={genre} options={genres} />
+            <FormSelect name="platform" label="Платформа" initialValue={platform} options={platforms} />
+            <FormSelect name="age" label="Вікове обмеження" initialValue={age} options={ageLimits} />
+            <FormButton type="submit" tone="primary"><Search aria-hidden="true" /> Знайти групи</FormButton>
           </form>
 
           <div className={styles.resultHeader}>
@@ -118,12 +105,12 @@ export default async function CatalogPage({ searchParams }: {
 
         <section className={styles.submit} aria-labelledby="catalog-submit-title">
           <div>
-            <h2 id="catalog-submit-title">Організовуєш рольову гру?</h2>
+            <h2 id="catalog-submit-title" data-story-reveal="rise">Організовуєш рольову гру?</h2>
             <p>Відкрий канал UaRP, прочитай правила в закріпленому дописі й подай анкету групи.</p>
           </div>
           <a href={telegramChannel} className={styles.primary}>Відкрити канал UaRP <ArrowUpRight aria-hidden="true" /></a>
         </section>
-      </div>
+      </StoryReveal>
     </div>
   );
 }

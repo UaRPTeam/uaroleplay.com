@@ -1,7 +1,9 @@
+import { Disclosure } from "../../components/forms/controls";
 import { ArrowDown, ArrowRight, Feather, MessagesSquare, NotebookPen } from "lucide-react";
 import Link from "next/link";
 import RoleplayScene from "../../components/RoleplayScene";
 import StoryHero, { storyArt } from "../../components/StoryHero";
+import StoryReveal from "../../components/StoryReveal";
 import styles from "../community-pages.module.css";
 import { publicPageMetadata } from "../../lib/site-metadata";
 
@@ -32,9 +34,9 @@ export default function AboutPage() {
           Побачити приклад <ArrowDown aria-hidden="true" />
         </a>
       </StoryHero>
-      <div className="story-frame story-body">
+      <StoryReveal className="story-frame story-body">
         <section aria-labelledby="fundamentals">
-          <h2 className="story-title" id="fundamentals">Як це працює</h2>
+          <h2 className="story-title" id="fundamentals" data-story-reveal="rise">Як це працює</h2>
           <div className={styles.fundamentals}>
             {fundamentals.map(({ Icon, title, copy }) => (
               <section key={title}>
@@ -48,25 +50,24 @@ export default function AboutPage() {
 
         <section className={styles.example} id="roleplay-example" aria-labelledby="example-title">
           <div>
-            <h2 className="story-title" id="example-title">Одна сцена.<br />Два співавтори.</h2>
+            <h2 className="story-title" id="example-title" data-story-reveal="rise">Одна сцена.<br />Два співавтори.</h2>
             <p className="story-lead">У книгарні Міра отримує дивного листа. Зроби хід за неї та подивись, як книгар відповість.</p>
           </div>
           <RoleplayScene />
         </section>
 
         <section className={styles.example} aria-labelledby="questions-title">
-          <h2 className="story-title" id="questions-title">Перед першою грою</h2>
+          <h2 className="story-title" id="questions-title" data-story-reveal="rise">Перед першою грою</h2>
           <div className={styles.questions}>
             {questions.map(({ question, answer }) => (
-              <details key={question}>
-                <summary>{question}</summary>
+              <Disclosure key={question} title={question}>
                 <p>{answer}</p>
-              </details>
+              </Disclosure>
             ))}
             <Link href="/catalog" className="story-inline-link">Знайти рольову групу <ArrowRight aria-hidden="true" /></Link>
           </div>
         </section>
-      </div>
+      </StoryReveal>
     </div>
   );
 }

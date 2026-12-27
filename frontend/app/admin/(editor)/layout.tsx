@@ -1,3 +1,4 @@
+import { FormButton } from "../../../components/forms/controls";
 import Link from "next/link";
 import { requireAdmin } from "../../../lib/admin-auth";
 import { signOut } from "../actions";
@@ -10,7 +11,7 @@ export default async function EditorLayout({ children }: { children: React.React
     <div className={styles.admin}>
       <nav className={styles.bar} aria-label="Редакція блогу">
         <Link href="/admin/posts">Статті</Link>
-        <form action={signOut}><button type="submit" className={styles.button}>Вийти</button></form>
+        <form action={signOut}><FormButton type="submit">Вийти</FormButton></form>
       </nav>
       {children}
     </div>

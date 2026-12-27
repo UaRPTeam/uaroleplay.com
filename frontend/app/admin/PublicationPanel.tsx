@@ -1,3 +1,5 @@
+import { FormButton } from "../../components/forms/controls";
+import UnpublishButton from "./UnpublishButton";
 import styles from "./admin.module.css";
 
 // Publication states adapted from MontrealHouse's draft/publication panel.
@@ -27,30 +29,15 @@ export default function PublicationPanel({
       {pending && <p role="status">Зачекайте…</p>}
       {dirty && <p>Збережіть зміни, щоб опублікувати статтю.</p>}
       {state === "changed" && <p>Читачі бачать останню опубліковану версію.</p>}
-      <button className={styles.primary} type="submit" name="operation" value="save" disabled={pending}>
+      <FormButton tone="primary" type="submit" name="operation" value="save" disabled={pending}>
         Зберегти чернетку
-      </button>
+      </FormButton>
       {(state === "draft" || state === "changed") && (
-        <button className={styles.button} type="submit" name="operation" value="publish" disabled={pending || dirty}>
+        <FormButton type="submit" name="operation" value="publish" disabled={pending || dirty}>
           {state === "changed" ? "Опублікувати зміни" : "Опублікувати"}
-        </button>
+        </FormButton>
       )}
-      {hasPublished && (
-        <button
-          className={styles.button}
-          type="submit"
-          name="operation"
-          value="unpublish"
-          disabled={pending || dirty}
-          onClick={(event) => {
-            if (!window.confirm("Зняти статтю з публікації? Вона залишиться в чернетках.")) {
-              event.preventDefault();
-            }
-          }}
-        >
-          Зняти з публікації
-        </button>
-      )}
+      {hasPublished && <UnpublishButton disabled={pending || dirty} />}
     </aside>
   );
 }

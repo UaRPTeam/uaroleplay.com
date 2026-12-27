@@ -6,24 +6,24 @@ import { notFound } from "next/navigation";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { legacyAlignments } from "../../../lib/blog-types";
 import { publicPageMetadata } from "../../../lib/site-metadata";
+import StoryHero, { storyArt } from "../../../components/StoryHero";
 import PostByline from "../PostByline";
 import { getPost, postTitle, readingTime, type PostImage } from "../posts";
 import styles from "../blog.module.css";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
-function ArticleImage({ image, cover = false }: { image: PostImage; cover?: boolean }) {
+function ArticleImage({ image }: { image: PostImage }) {
   if (!image.url || !image.dimensions) return null;
 
   return (
-    <figure className={cover ? styles.cover : styles.inlineImage}>
+    <figure className={styles.inlineImage}>
       <Image
         src={image.url}
         alt={image.alt ?? ""}
         width={image.dimensions.width}
         height={image.dimensions.height}
-        sizes={cover ? "(max-width: 920px) 95vw, 880px" : "(max-width: 710px) 95vw, 672px"}
-        preload={cover}
+        sizes="(max-width: 710px) 95vw, 672px"
       />
     </figure>
   );
@@ -70,23 +70,20 @@ export default async function PostDetailsPage({ params }: PageProps) {
   if (!post) notFound();
 
   return (
-    <article className={`story-page story-frame story-body ${styles.article}`}>
-      <div className={styles.articleColumn}>
-        <Link href="/post" className={styles.back}>
-          <ArrowLeft size={16} aria-hidden="true" /> До блогу
+    <article className="story-page">
+      <StoryHero
+        artwork={post.cover?.url || storyArt.journal}
+        artworkAlt={post.cover?.alt ?? ""}
+        title={postTitle(post.title)}
+        label={post.categories.join(" · ") || undefined}
+        details={<PostByline post={post} minutes={readingTime(post.body)} />}
+      >
+        <Link href="/post" className="story-button story-button--outline">
+          <ArrowLeft aria-hidden="true" /> До блогу
         </Link>
-        <header className={styles.articleHeader}>
-          {post.categories.length > 0 && (
-            <p className={styles.category}>{post.categories.join(" · ")}</p>
-          )}
-          <h1>{postTitle(post.title)}</h1>
-          <PostByline post={post} minutes={readingTime(post.body)} />
-        </header>
-      </div>
+      </StoryHero>
 
-      {post.cover && <ArticleImage image={post.cover} cover />}
-
-      <div className={`${styles.articleColumn} ${styles.prose}`}>
+      <div className={`story-frame ${styles.articleColumn} ${styles.prose}`}>
         <PortableText value={post.body ?? []} components={portableTextComponents} />
       </div>
     </article>

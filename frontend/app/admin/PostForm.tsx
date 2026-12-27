@@ -1,5 +1,6 @@
 "use client";
 
+import { FormButton, FormCheckbox, FormFile, FormInput } from "../../components/forms/controls";
 import Image from "next/image";
 import { useActionState, useEffect, useRef, useState } from "react";
 import type { BlogContent } from "../../lib/blog-types";
@@ -71,17 +72,17 @@ export default function PostForm({
   }
 
   return (
-    <form ref={formRef} action={submit} className={styles.editGrid}>
+    <form ref={formRef} action={submit} noValidate className={styles.editGrid}>
       <fieldset className={styles.fields} disabled={pending}>
         <legend className="sr-only">Поля статті</legend>
         {result.error && <p className={styles.error} role="alert">{result.error}</p>}
         <label>
           Заголовок
-          <input name="title" maxLength={180} value={fields.title} onChange={(event) => setFields({ ...fields, title: event.target.value })} />
+          <FormInput name="title" maxLength={180} value={fields.title} onChange={(event) => setFields({ ...fields, title: event.target.value })} />
         </label>
         <label>
           Адреса статті
-          <input name="slug" value={fields.slug} readOnly={Boolean(slug)} maxLength={96} required
+          <FormInput name="slug" value={fields.slug} readOnly={Boolean(slug)} maxLength={96} required
             aria-describedby="slug-help" onChange={(event) => setFields({ ...fields, slug: event.target.value })} />
         </label>
         <p className={styles.hint} id="slug-help">
@@ -89,11 +90,11 @@ export default function PostForm({
         </p>
         <label>
           Автор
-          <input name="author" maxLength={100} value={fields.author} onChange={(event) => setFields({ ...fields, author: event.target.value })} />
+          <FormInput name="author" maxLength={100} value={fields.author} onChange={(event) => setFields({ ...fields, author: event.target.value })} />
         </label>
         <label>
           Категорії через кому
-          <input name="categories" maxLength={300} value={fields.categories} onChange={(event) => setFields({ ...fields, categories: event.target.value })} />
+          <FormInput name="categories" maxLength={300} value={fields.categories} onChange={(event) => setFields({ ...fields, categories: event.target.value })} />
         </label>
         <section className={styles.coverField} aria-labelledby="editor-cover-title">
           <h2 id="editor-cover-title">Обкладинка</h2>
@@ -104,11 +105,15 @@ export default function PostForm({
             </div>
           )}
           {coverUploadsEnabled ? (
-            <label>
-              Вибрати файл
-              <input ref={coverInput} name="coverFile" type="file" accept={coverMimeTypes.join(",")}
-                aria-describedby="cover-help" onChange={(event) => selectCover(event.target.files?.[0])} />
-            </label>
+            <FormFile
+              ref={coverInput}
+              name="coverFile"
+              filename={selectedCover?.file.name}
+              accept={coverMimeTypes.join(",")}
+              aria-label="Вибрати обкладинку"
+              aria-describedby="cover-help"
+              onChange={(event) => selectCover(event.target.files?.[0])}
+            />
           ) : null}
           <p className={styles.hint} id="cover-help">
             {coverUploadsEnabled
@@ -117,26 +122,24 @@ export default function PostForm({
           </p>
           {coverError && <p className={styles.error} role="alert">{coverError}</p>}
           {selectedCover && (
-            <div className={styles.coverSelection}>
-              <p>{selectedCover.file.name}</p>
-              <button className={styles.button} type="button" onClick={() => {
+            <div>
+              <FormButton onClick={() => {
                 setSelectedCover(null);
                 setCoverError("");
                 if (coverInput.current) coverInput.current.value = "";
-              }}>Скасувати вибір</button>
+              }}>Скасувати вибір</FormButton>
             </div>
           )}
           {content.cover?.url && !selectedCover && (
-            <label className={styles.coverRemove}>
-              <input type="checkbox" name="removeCover" value="yes" checked={removeCover}
-                onChange={(event) => setRemoveCover(event.target.checked)} />
+            <FormCheckbox name="removeCover" value="yes" checked={removeCover}
+              onChange={(event) => setRemoveCover(event.target.checked)}>
               Прибрати обкладинку
-            </label>
+            </FormCheckbox>
           )}
           {coverPreview && (
             <label>
               Альтернативний опис обкладинки
-              <input name="coverAlt" maxLength={coverAltMaxLength} value={coverAlt}
+              <FormInput name="coverAlt" maxLength={coverAltMaxLength} value={coverAlt}
                 onChange={(event) => setCoverAlt(event.target.value)} />
             </label>
           )}

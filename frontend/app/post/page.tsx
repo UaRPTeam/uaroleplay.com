@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import StoryHero, { storyArt } from "../../components/StoryHero";
+import StoryReveal from "../../components/StoryReveal";
 import PostByline from "./PostByline";
 import { getPosts, postExcerpt, postTitle, type PostSummary } from "./posts";
 import styles from "./blog.module.css";
@@ -21,7 +22,7 @@ function PostCard({ post, featured = false }: { post: PostSummary; featured?: bo
   return (
     <article className={featured ? styles.featured : styles.row}>
       {post.cover?.url && (
-        <div className={styles.thumbnail}>
+        <div className={styles.thumbnail} data-story-reveal={featured ? "art" : undefined}>
           <Image
             src={post.cover.url}
             alt=""
@@ -31,7 +32,7 @@ function PostCard({ post, featured = false }: { post: PostSummary; featured?: bo
           />
         </div>
       )}
-      <div className={styles.cardCopy}>
+      <div className={styles.cardCopy} data-story-reveal={featured ? "rise" : undefined}>
         {category && <p className={styles.category}>{category}</p>}
         <h2>
           <Link href={`/post/${encodeURIComponent(post.slug)}`}>{postTitle(post.title)}</Link>
@@ -52,7 +53,7 @@ export default async function BlogPage() {
     <div className="story-page">
       <StoryHero artwork={storyArt.journal} title="Блог UaRP"
         intro="Поради для гравців і матеріали українськомовної рольової спільноти." />
-      <div className={`story-frame story-body ${styles.blog}`}>
+      <StoryReveal className={`story-frame story-body ${styles.blog}`}>
         {featured && <PostCard post={featured} featured />}
         {remainingPosts.length > 0 && (
           <ul className={styles.postList} aria-label="Статті блогу">
@@ -64,7 +65,7 @@ export default async function BlogPage() {
         {posts.length === 0 && (
           <p className={styles.empty}>У блозі ще немає опублікованих матеріалів.</p>
         )}
-      </div>
+      </StoryReveal>
     </div>
   );
 }

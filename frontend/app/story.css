@@ -8,6 +8,8 @@ body:has(.story-page) {
   --midnight: #101d1e;
   --ivory: #fff5df;
   --gold: #f2ce85;
+  --story-nav-row: 44px;
+  --story-nav-height: calc(5rem + 1px);
   background: var(--paper);
   color: var(--ink);
 }
@@ -34,6 +36,10 @@ body:has(.story-page) :is(.site-header, .site-footer) {
 
 body:has(.story-page) :is(.site-header, .site-footer) .site-shell {
   max-width: 76rem;
+}
+
+body:has(.story-page) .site-header :is(.site-nav a, .site-telegram) {
+  min-block-size: var(--story-nav-row);
 }
 
 body:has(.story-page) .site-header :focus-visible,
@@ -84,14 +90,13 @@ body:has(.story-page) .site-telegram:hover {
   position: relative;
   isolation: isolate;
   display: grid;
-  min-height: clamp(22rem, 36vw, 31rem);
+  min-block-size: calc(100vh - var(--story-nav-height));
+  min-block-size: calc(100svh - var(--story-nav-height));
+  --post-byline-text: #eadcc4;
+  --post-byline-author: var(--ivory);
   overflow: hidden;
   background: var(--midnight);
   color: var(--ivory);
-}
-
-.story-hero--expansive {
-  min-height: clamp(34rem, 49vw, 48rem);
 }
 
 .story-hero__backdrop {
@@ -133,13 +138,9 @@ body:has(.story-page) .site-telegram:hover {
 }
 
 .story-hero h1 {
-  max-width: 12ch;
+  max-width: 13ch;
   font-size: clamp(3.1rem, 6.2vw, 6.5rem);
   text-wrap: balance;
-}
-
-.story-hero--expansive h1 {
-  max-width: 13ch;
 }
 
 .story-title {
@@ -247,18 +248,9 @@ body:has(.story-page) .site-telegram:hover {
 }
 
 @media (max-width: 760px) {
-  .story-hero {
-    --story-art-height: clamp(12rem, 61vw, 20rem);
-    min-height: auto;
-  }
-
-  .story-hero--expansive {
-    --story-art-height: clamp(14rem, 68vw, 24rem);
-  }
-
   .story-hero__backdrop {
     bottom: auto;
-    height: var(--story-art-height);
+    block-size: 76%;
   }
 
   .story-hero__art {
@@ -266,16 +258,20 @@ body:has(.story-page) .site-telegram:hover {
   }
 
   .story-hero::before {
-    background: linear-gradient(180deg, transparent calc(var(--story-art-height) * 0.54), var(--midnight) var(--story-art-height));
+    background: linear-gradient(180deg, transparent 24%, #101d1e99 48%, var(--midnight) 76%);
   }
 
   .story-hero__inner {
     align-items: end;
-    padding-block: calc(var(--story-art-height) - 2.3rem) 2rem;
+    padding-block: clamp(6rem, 29svh, 18rem) 2rem;
   }
 }
 
 @media (max-width: 560px) {
+  body:has(.story-page) {
+    --story-nav-height: calc(2 * var(--story-nav-row) + 0.75rem + 1px);
+  }
+
   .story-frame {
     width: calc(100% - 2rem);
   }

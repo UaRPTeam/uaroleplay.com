@@ -28,6 +28,8 @@
   grid-template-columns: minmax(12rem, 1.45fr) repeat(3, minmax(0, 1fr)) auto;
   align-items: end;
   gap: 0.8rem;
+  font-size: 0.875rem;
+  font-weight: 700;
   border: 1px solid var(--line);
   border-radius: 0.7rem;
   padding: clamp(0.85rem, 2vw, 1.4rem);
@@ -40,20 +42,6 @@
   min-width: 0;
   font-size: 0.875rem;
   font-weight: 700;
-}
-
-.field :is(input, select) {
-  width: 100%;
-  min-height: 44px;
-  padding: 0.45rem 0.65rem;
-  border: 1px solid var(--line);
-  border-radius: 0.45rem;
-  background: var(--paper);
-  font-weight: 500;
-}
-
-.field select {
-  cursor: pointer;
 }
 
 .primary,

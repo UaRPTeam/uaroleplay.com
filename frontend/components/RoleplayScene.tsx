@@ -1,5 +1,6 @@
 "use client";
 
+import { FormButton } from "./forms/controls";
 import { useState } from "react";
 import styles from "./RoleplayScene.module.css";
 
@@ -29,19 +30,19 @@ export default function RoleplayScene() {
       <fieldset className={styles.choices}>
         <legend>Що зробить Міра?</legend>
         {choices.map((choice, index) => (
-          <button
+          <FormButton
             key={choice.label}
             type="button"
             aria-pressed={selected === index}
             onClick={() => setSelected(index)}
           >
             {choice.label}
-          </button>
+          </FormButton>
         ))}
       </fieldset>
       <div aria-live="polite" aria-atomic="true">
         {turn && (
-          <div className={styles.turn}>
+          <div className={styles.turn} key={selected}>
             <p><strong>Твій хід</strong> {turn.move}</p>
             <p><strong>Хід співавтора</strong> {turn.reply}</p>
           </div>

@@ -1,3 +1,4 @@
+import { FormButton, FormInput } from "../../../../components/forms/controls";
 import Link from "next/link";
 import { requireAdmin } from "../../../../lib/admin-auth";
 import { listAdminPosts, type BlogRecord } from "../../../../lib/blog-data";
@@ -55,8 +56,8 @@ export default async function AdminPosts({ searchParams }: {
       </header>
       <form className={styles.search} role="search">
         <label htmlFor="article-search">Пошук за заголовком або адресою</label>
-        <input id="article-search" name="q" maxLength={180} defaultValue={query} />
-        <button type="submit" className={styles.button}>Шукати</button>
+        <FormInput type="search" id="article-search" name="q" maxLength={180} defaultValue={query} />
+        <FormButton type="submit">Шукати</FormButton>
         {query && <Link className={styles.textLink} href="/admin/posts">Очистити пошук</Link>}
       </form>
       <DataTable caption="Статті блогу" columns={columns} rows={rows}
