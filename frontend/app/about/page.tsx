@@ -3,11 +3,13 @@ import Link from "next/link";
 import RoleplayScene from "../../components/RoleplayScene";
 import StoryHero, { storyArt } from "../../components/StoryHero";
 import styles from "../community-pages.module.css";
+import { publicPageMetadata } from "../../lib/site-metadata";
 
-export const metadata = {
+export const metadata = publicPageMetadata({
+  path: "/about",
   title: "Що таке текстові рольові ігри? | UaRP",
   description: "Як працюють текстові рольові ігри, що таке хід і як почати грати українською.",
-};
+});
 
 const fundamentals = [
   { Icon: NotebookPen, title: "Твій персонаж", copy: "Вигадай героя й вирішуй, як він говорить, чого прагне та як реагує на події." },

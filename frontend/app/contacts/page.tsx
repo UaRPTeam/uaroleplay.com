@@ -2,11 +2,13 @@ import { ArrowUpRight, Mail, Send } from "lucide-react";
 import StoryHero, { storyArt } from "../../components/StoryHero";
 import { telegramChannel } from "../../community";
 import styles from "../community-pages.module.css";
+import { publicPageMetadata } from "../../lib/site-metadata";
 
-export const metadata = {
+export const metadata = publicPageMetadata({
+  path: "/contacts",
   title: "Контакти | UaRP",
   description: "Де знайти спільноту UaRP та як зв’язатися з редакцією.",
-};
+});
 
 export default function ContactsPage() {
   return (

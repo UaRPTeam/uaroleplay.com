@@ -8,6 +8,7 @@ Set the following environment variables in `frontend/.env.local` for local devel
 
 | Name | Value |
 | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Optional public origin for social previews. Defaults to `https://uaroleplay.com`. |
 | `DATABASE_URL` | PostgreSQL connection string. For Neon, use the project’s connection string with TLS. |
 | `BLOG_ADMIN_PASSWORD` | A unique random password for the editorial team, at least 32 characters. |
 | `BLOG_SESSION_SECRET` | A separate random value of at least 32 characters for session signing. |

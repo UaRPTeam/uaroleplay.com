@@ -3,10 +3,14 @@ import "./globals.css";
 import "./story.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { publicPageMetadata } from "../lib/site-metadata";
 
 export const metadata: Metadata = {
-  title: "UaRP — текстові рольові ігри українською",
-  description: "Дізнайся, як грати в текстові рольові, і знайди співгравців у спільноті UaRP.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://uaroleplay.com"),
+  ...publicPageMetadata({
+    path: "/",
+    title: "UaRP — текстові рольові ігри українською",
+  }),
 };
 
 export default function RootLayout({

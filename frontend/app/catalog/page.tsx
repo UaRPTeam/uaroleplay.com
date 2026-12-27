@@ -1,16 +1,17 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, Search } from "lucide-react";
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import StoryHero, { storyArt } from "../../components/StoryHero";
 import { telegramChannel } from "../../community";
 import { ageLimits, genres, platforms, recruitmentLabels, searchGroups, type Group } from "./groups";
 import styles from "./catalog.module.css";
+import { publicPageMetadata } from "../../lib/site-metadata";
 
-export const metadata: Metadata = {
+export const metadata = publicPageMetadata({
+  path: "/catalog",
   title: "Каталог рольових груп | UaRP",
   description: "Знайди українськомовну текстову рольову групу за жанром, платформою та віковими обмеженнями.",
-};
+});
 
 const plurals = new Intl.PluralRules("uk-UA");
 const groupLabels = { one: "групу", few: "групи", many: "груп", other: "групи" } as const;

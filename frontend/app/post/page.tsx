@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import StoryHero, { storyArt } from "../../components/StoryHero";
 import PostByline from "./PostByline";
 import { getPosts, postExcerpt, postTitle, type PostSummary } from "./posts";
 import styles from "./blog.module.css";
+import { publicPageMetadata } from "../../lib/site-metadata";
 
-export const metadata: Metadata = {
+export const metadata = publicPageMetadata({
+  path: "/post",
   title: "Блог | UaRP",
   description: "Поради про текстові рольові ігри та матеріали спільноти UaRP.",
-};
+});
 
 export const dynamic = "force-dynamic";
 

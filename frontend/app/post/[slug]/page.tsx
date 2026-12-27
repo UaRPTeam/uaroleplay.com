@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { legacyAlignments } from "../../../lib/blog-types";
+import { publicPageMetadata } from "../../../lib/site-metadata";
 import PostByline from "../PostByline";
 import { getPost, postTitle, readingTime, type PostImage } from "../posts";
 import styles from "../blog.module.css";
@@ -53,7 +54,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const post = await getPost(slug);
 
-  return post ? { title: `${postTitle(post.title)} | UaRP` } : {};
+  if (!post) return {};
+
+  return publicPageMetadata({
+    path: `/post/${encodeURIComponent(slug)}`,
+    title: `${postTitle(post.title)} | UaRP`,
+    type: "article",
+  });
 }
 
 export default async function PostDetailsPage({ params }: PageProps) {
