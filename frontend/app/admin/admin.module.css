@@ -1,0 +1,247 @@
+.admin,
+.workspace {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.admin h1,
+.login h1 {
+  font: bold clamp(2.25rem, 6vw, 4.1rem)/1.1 var(--display);
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+.bar,
+.pageHeader,
+.search,
+.toolbar,
+.linkEditor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.bar,
+.pageHeader {
+  justify-content: space-between;
+}
+
+.bar {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.65rem;
+  font-weight: 750;
+}
+
+.search label {
+  flex-basis: 100%;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.45rem;
+  background: var(--ink);
+  color: white;
+  font-weight: 750;
+}
+
+.primary:hover {
+  background: var(--purple);
+}
+
+.textLink {
+  color: var(--purple);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.tableRegion {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+}
+
+.table {
+  width: 100%;
+  min-width: 37rem;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.table thead,
+.badge {
+  background: #f4e8f1;
+}
+
+.table :is(th, td) {
+  padding: 0.8rem 1rem;
+  text-align: start;
+}
+
+.table tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+.badge {
+  display: inline-block;
+  width: fit-content;
+  border-radius: 0.45rem;
+  padding: 0.25rem 0.5rem;
+  color: var(--purple);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.badge[data-state="published"] {
+  background: #e5efe5;
+  color: #284c32;
+}
+
+.badge[data-state="changed"] {
+  background: #ffeadf;
+  color: #723a29;
+}
+
+.editGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 19rem);
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: start;
+}
+
+.panel,
+.fields,
+.loginForm {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.panel {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+}
+
+.panel h2,
+.editor h2 {
+  font: bold 1.4rem/1.2 var(--display);
+}
+
+.admin label,
+.login label {
+  font-weight: 700;
+}
+
+.fields label > input:not([type="file"]),
+.login label > input {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+}
+
+.hint,
+.panel p:not(.badge) {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.hint {
+  margin-top: -0.65rem;
+}
+
+.editor {
+  min-width: 0;
+}
+
+.toolbar {
+  margin-top: 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem 0.45rem 0 0;
+  padding: 0.35rem;
+}
+
+.editorContent :global(.tiptap) {
+  min-height: 16rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 0.45rem 0.45rem;
+  background: white;
+  overflow-wrap: anywhere;
+}
+
+.editorContent :global(.tiptap) > * + * {
+  margin-top: 0.6em;
+}
+
+.editorContent :global(.tiptap) :is(h1, h2, h3, h4, h5, h6) {
+  font: bold 1.3rem/1.2 var(--display);
+}
+
+.editorContent :global(.tiptap) :is(ul, ol) {
+  padding-inline-start: 1.4em;
+}
+
+.editorContent ul { list-style-type: disc; }
+.editorContent ol { list-style-type: decimal; }
+.editorContent a { color: var(--purple); text-decoration: underline; }
+.editorContent blockquote {
+  border-inline-start: 3px solid var(--peach);
+  padding-inline-start: 0.75rem;
+}
+
+.linkEditor {
+  padding: 0.5rem;
+  border-inline: 1px solid var(--line);
+}
+
+.login {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 29rem;
+  margin: 2rem auto;
+}
+
+.success,
+.error {
+  padding: 0.75rem 1rem;
+  border-radius: 0.45rem;
+}
+
+.success { background: #e5efe5; color: #284c32; }
+.error { background: #ffeadf; color: #723a29; }
+
+@media (max-width: 780px) {
+  .editGrid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.coverField {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+}
+
+.coverField h2 {
+  font: bold 1.4rem/1.2 var(--display);
+}
+
+.coverPreview {
+  position: relative;
+  width: min(100%, 20rem);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  background: #f4e8f1;
+}
+
+.coverPreview img {
+  object-fit: contain;
+}

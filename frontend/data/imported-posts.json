@@ -1,0 +1,865 @@
+[
+  {
+    "sourceId": "99b7770c-b5fa-4c78-bf0a-00637a3dfc22",
+    "slug": "veloriya",
+    "updatedAt": "2026-02-15T23:16:08Z",
+    "content": {
+      "title": "Велорія",
+      "publishedAt": "2026-02-14T16:54:00.000Z",
+      "author": "Адмін",
+      "authorImage": "/images/posts/be5a8a143288fb5497ed806fb0b17ea72d42fed1-1500x1500.png",
+      "categories": [
+        "Рольова група"
+      ],
+      "cover": {
+        "url": "/images/posts/e36fe10bd48b9787a47d080e605b12de29228991-1024x1024.jpg",
+        "alt": null,
+        "dimensions": {
+          "width": 1024,
+          "height": 1024
+        }
+      },
+      "body": [
+        {
+          "_key": "0709c92fa64f",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "d46009b3fc5d",
+              "_type": "span",
+              "marks": [],
+              "text": "Вітаємо тебе, подорожній, у світі Велорії – вигаданого краю, наповненого чарами, загадками та пригодами. Тут ти знайдеш неймовірні пригоди, зустрінеш цікавих персонажів та станеш частиною великої історії."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "001cf69481cf",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "19e60b8eb707",
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "58a3d0300786",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ed266a2bfc4a",
+              "_type": "span",
+              "marks": [],
+              "text": "Наш світ розкинувся на території двох материків:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ec7efa492ea3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "864627737979",
+              "_type": "span",
+              "marks": [],
+              "text": "🍁Таваїн - земля безмежно могутньої та древньої магії, королівство чарівників та різноманітних народів:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "20690aae6205",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "c34587280973",
+              "_type": "span",
+              "marks": [],
+              "text": "👑 Королівство Селестор, з найвеличнішою на двох континентах академією магії, яке прагне розгадати всі таємниці цього чарівного світу."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "5fccaf847283",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "c5655c34ea06",
+              "_type": "span",
+              "marks": [],
+              "text": "💎Ельфійське королівство Ліренія Ная вкрите у загадковому Смарагдовому лісі, наразі перебуває у занепаді через трагічні події минулого."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "5631ad7be255",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "6cb5215b1103",
+              "_type": "span",
+              "marks": [],
+              "text": "❄️ Вільний Норсгард - острів гордих північних воїнів, майстрів рун з унікальними культами богів, які готуються до оборони від ворогів з півдня."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "44f61582a4b0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "8ca3ccd87066",
+              "_type": "span",
+              "marks": [],
+              "text": "⚒️ Королівство гномів Реймер, яке вражає своєю величною архітектурою та майстерності у різного рода ремеслах."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "654de9fe15ce",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "1c6a3a6b0c6c",
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "f1736e005815",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "21ae68d12d39",
+              "_type": "span",
+              "marks": [],
+              "text": "⚜️ Оскира - територія суворої та ксенофобної держави, яка обрала шлях технологічного розвитку та боротьби з магією. Весь континент захопила одна могутня імперія, підкоривши всі народи на континенті і будує нові плани для завоювань!\n"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "91bedbb6b9a4",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "27b4114001b3",
+              "_type": "span",
+              "marks": [],
+              "text": "🕸 Підзем'я — територія похмурих та небезпечних дроу та таємничих міконідів. Лише деяким мандрівникам вдалося побувати там та повернутися на поверхню."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "93f11916fc79",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "77e7321feaf7",
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "d92e722f3bf2",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bf354b847463",
+              "_type": "span",
+              "marks": [],
+              "text": "Велорія – це не лише гра, але й яскрава спільнота пригодників та мандрівників. У нас ти знайдеш справжніх друзів, які завжди готові допомогти та поділитися своїми історіями. Новачкам ми радо допоможемо впоратись з перешкодами, у нас ти завжди знайдеш підтримку."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "c084b7d93f2a",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "8032e71baf9a",
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "29c473b664d8",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "359be7d6ab9a",
+              "_type": "span",
+              "marks": [],
+              "text": "🛡Хочеш бути лицарем? Ласкаво просимо, благородні герцоги та підступні барони чекають!"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "000f96b54c25",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "f645b680de2c",
+              "_type": "span",
+              "marks": [],
+              "text": "🗡Бандитом? Крупні кримінальні синдикати на всіх континентах вже зацікавились тобою. Співпрацюй з ними, або спробуй протистояти!"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "22d9024d5765",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "7d4ce5e17a81",
+              "_type": "span",
+              "marks": [],
+              "text": "🔥У тобі горить бунтівний вогонь? Ми знаємо, хто зможе його направити в потрібне русло!"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "fd5a2d308a12",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ffa9e6ea2780",
+              "_type": "span",
+              "marks": [],
+              "text": "Мисливець? Торговець? Аристократ? Жрець? Бард? Розумний дракон? В нашій РП все можливо!"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "e17ae283e5cb",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b1dffe38cb1f",
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "8dd804a618b6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "6f698893f54c",
+              "_type": "span",
+              "marks": [],
+              "text": "Ласкаво просимо в цей чарівний світ, де кожен твій вчинок має значення, а твій шлях увійде в історію. Нехай твої пригоди будуть захопливими, а твої досягнення – славними. Це твій світ, і ми раді, що ти тут!"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "38258f5be581",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "bfa9e40e75d4",
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "7ccdac397871",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "9babd7a91d62",
+              "_type": "span",
+              "marks": [],
+              "text": "Знай, що Велорія завжди чекатиме на тебе з відкритими обіймами та новими таємницями. Приготуйся до захоплюючих відкриттів та незабутніх пригод у цьому світі, де твоя історія пишеться словом за словом."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "6877b2e4fb4b",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "e035a2f7ed55",
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "631c86cb3364",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "3edf0892d2b0",
+              "_type": "span",
+              "marks": [],
+              "text": "✦ "
+            },
+            {
+              "_key": "f44324eb2901",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Примітка:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "f60e20561d8e",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "e6be722adeda",
+              "_type": "span",
+              "marks": [],
+              "text": "Також у нас:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "10175c38c378",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "4bbfdca44454",
+              "_type": "span",
+              "marks": [],
+              "text": "✨ Велика кількість ігрових рас;"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "66369dd816dc",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "f29c9ba4c04a",
+              "_type": "span",
+              "marks": [],
+              "text": "✨ Розвинена система магії та ремесел;"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "54a736b8a556",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "41c45ec36438",
+              "_type": "span",
+              "marks": [],
+              "text": "✨ Можливість прокачки персонажа у процесі гри;"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "2bc24f825983",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "0725e7dbee8a",
+              "_type": "span",
+              "marks": [],
+              "text": "✨ Різноманітні квести для гри зі співгравцями або квестоводом;"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "3725af5a9f21",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "2db0d4529743",
+              "_type": "span",
+              "marks": [],
+              "text": "✨ Постійні оновлення, івенти, розіграші ігрових артефактів і ще багато всього цікавого!"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "73f7a67821ce",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "780c4c20f167",
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ed22c2a11eae",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "dfa9ad8e5a20",
+              "_type": "span",
+              "marks": [],
+              "text": "✦ "
+            },
+            {
+              "_key": "9940e7e6b434",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Посилання:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "9d0b519f70f2",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "933f409b95d7",
+              "_type": "span",
+              "marks": [
+                "strong",
+                "d3a99d282e9c"
+              ],
+              "text": "Наш сайт"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "d3a99d282e9c",
+              "_type": "link",
+              "href": "https://sites.google.com/view/veloria/%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%B0-%D1%81%D1%82%D0%BE%D1%80%D1%96%D0%BD%D0%BA%D0%B0"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "3bf74d6a2c84",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "8d05b61472b3",
+              "_type": "span",
+              "marks": [
+                "strong",
+                "0be8fd6f776f"
+              ],
+              "text": "Наш канал"
+            },
+            {
+              "_key": "46341e8bb8cc",
+              "_type": "span",
+              "marks": [],
+              "text": " "
+            },
+            {
+              "_key": "c2cf09d49998",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "(навіть якщо не плануєте у нас грати - заходьте, усім раді, в нас там багато цікавого, у пп підписникам не пишемо)"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "0be8fd6f776f",
+              "_type": "link",
+              "href": "https://t.me/rpveloria"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "14f921178659",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "32230540bbfe",
+              "_type": "span",
+              "marks": [],
+              "text": "💫 "
+            },
+            {
+              "_key": "dc29abe6e150",
+              "_type": "span",
+              "marks": [
+                "strong",
+                "0ef19fedb46b"
+              ],
+              "text": "Реєстрація"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "0ef19fedb46b",
+              "_type": "link",
+              "href": "https://t.me/+kuecearLt4cxOGUy"
+            }
+          ],
+          "style": "normal"
+        }
+      ]
+    }
+  },
+  {
+    "sourceId": "e47b0354-9786-475f-aeb5-9f71b2750491",
+    "slug": "oberi-tip-gri",
+    "updatedAt": "2026-03-08T19:56:28Z",
+    "content": {
+      "title": "Обери тип гри",
+      "publishedAt": null,
+      "author": "Коториб",
+      "authorImage": "/images/posts/3e699986c1a18f0796b1fd32fbe78b3cb3171cfb-899x852.png",
+      "categories": [],
+      "cover": null,
+      "body": [
+        {
+          "_key": "1b1641715593",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "99040e29bf37",
+              "_type": "span",
+              "marks": [
+                "alignLeft",
+                "alignCenter"
+              ],
+              "text": "Группа чи ПП?\n"
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_key": "e319d78b13ec",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a0a3f03bc624",
+              "_type": "span",
+              "marks": [
+                "alignLeft",
+                "alignCenter"
+              ],
+              "text": "✔ Гра в группі (і чаті або на сервері) - дасть тобі пропрацьований світ, \nбагато гравців, зазвичай ведучого (майстра гри, що відігрує нпс) і змогу впливати на глобальний сюжет."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "0599524295a0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "dec2e82059c5",
+              "_type": "span",
+              "marks": [
+                "alignLeft",
+                "alignCenter"
+              ],
+              "text": "✔ Співрол у ПП (приватних повідомленнях) - вилише вдвох граєте свою історію, домовляєтесь про сюжетні повороти, події у світі і напрямок гри. \nБільше свободи, менше правил."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "dea4f074b2cd",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "e60f1e895ee6",
+              "_type": "span",
+              "marks": [
+                "alignRight",
+                "alignLeft",
+                "alignCenter"
+              ],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "f25b833e9784",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "d035ab494951",
+              "_type": "span",
+              "marks": [
+                "alignLeft",
+                "alignCenter"
+              ],
+              "text": "Фандом Чи Оріджинал? "
+            }
+          ],
+          "markDefs": [],
+          "style": "h4"
+        },
+        {
+          "_key": "4c8d1cf4f329",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "9ce13a29a41a",
+              "_type": "span",
+              "marks": [
+                "alignLeft",
+                "alignCenter"
+              ],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "3834d674d82f",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "eb1d45b5fb07",
+              "_type": "span",
+              "marks": [
+                "alignLeft",
+                "alignCenter"
+              ],
+              "text": "✔ Фандом - це гра за мотивами відомих всесвітів (Гаррі Поттер, Марвел, всесвіти аніме, тощо)."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b82d406fe8cb",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "abdc6c88e76f",
+              "_type": "span",
+              "marks": [
+                "alignLeft",
+                "alignCenter"
+              ],
+              "text": "✔  Оріджинал - повністю вигаданий світ, сетинг і сюжет.\nМожна вигадати щось своє або влитись у вже створене."
+            },
+            {
+              "_key": "4cfadc6cf0ff",
+              "_type": "span",
+              "marks": [
+                "alignRight",
+                "alignLeft",
+                "alignCenter"
+              ],
+              "text": "\n"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "114bbb91d8d3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "50dfa105165d",
+              "_type": "span",
+              "marks": [
+                "alignRight",
+                "alignLeft"
+              ],
+              "text": "\n"
+            },
+            {
+              "_key": "b0d9f781764b",
+              "_type": "span",
+              "marks": [
+                "strong",
+                "alignLeft",
+                "alignCenter"
+              ],
+              "text": "У нас ти можеш спробувати обидва варіанти."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "81c53593c7e9",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "f99197857174",
+              "_type": "span",
+              "marks": [
+                "strong",
+                "alignLeft",
+                "alignCenter"
+              ],
+              "text": "Тоді точно збагнеш, що тобі до душі."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ]
+    }
+  },
+  {
+    "sourceId": "fad892f5-f67c-4323-91df-e2290a26456e",
+    "slug": "sho-take-ci-vashi-tri",
+    "updatedAt": "2026-03-02T22:24:07Z",
+    "content": {
+      "title": null,
+      "publishedAt": null,
+      "author": "Коториб",
+      "authorImage": "/images/posts/3e699986c1a18f0796b1fd32fbe78b3cb3171cfb-899x852.png",
+      "categories": [],
+      "cover": null,
+      "body": [
+        {
+          "_key": "bb82d77cd652",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "9871fc48cdcc",
+              "_type": "span",
+              "marks": [
+                "alignCenter"
+              ],
+              "text": "Текстова рольова - це гра, де ти береш на себе роль вигаданого персонажа й описуєш його дії, думки та мову."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "fefdfb11de30",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "23d0d974653a",
+              "_type": "span",
+              "marks": [
+                "alignCenter"
+              ],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "8e50fb353777",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "cfa73d1ac44a",
+              "_type": "span",
+              "marks": [
+                "alignCenter"
+              ],
+              "text": "Це як спільне письмо історії, сцена за сценою."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "e72a7cd04a41",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "575bb2113a90",
+              "_type": "span",
+              "marks": [
+                "alignCenter"
+              ],
+              "text": "Тільки з елементом гри й імпровізації."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ]
+    }
+  }
+]

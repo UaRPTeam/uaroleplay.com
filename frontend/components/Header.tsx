@@ -1,36 +1,52 @@
 "use client";
 
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { telegramChannel } from "../community";
+import Brand from "./Brand";
+import MobileMenu from "./MobileMenu";
+
+const navigation = [
+  { href: "/about", label: "Що таке ТРІ?" },
+  { href: "/catalog", label: "Каталог" },
+  { href: "/post", label: "Блог" },
+];
 
 export default function Header() {
   const pathname = usePathname();
 
-  return (
-    <header className="bg-white/80 backdrop-blur border-b border-gray-200 sticky top-0 z-50">
-      <div className="max-w-[1440px] mx-auto flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4">
-        <Link href="/" className="flex items-center gap-2">
-          {/* Якщо є лого-котик, поклади його в /public/logo.png і розкоментуй */}
-          <img src="/logo.png" alt="UaRP" className="h-8 w-8 rounded-full" />
-          <span className="text-2xl font-extrabold tracking-tight text-blue-600">
-            UaRP
-          </span>
-          <span className="hidden sm:block text-xs text-gray-500 italic">
-            простір українськомовних ролівок
-          </span>
-        </Link>
+  function current(href: string): "page" | "location" | undefined {
+    if (pathname === href) return "page";
+    if (pathname.startsWith(`${href}/`)) return "location";
+  }
 
-        <nav className="flex items-center gap-4 sm:gap-6 text-sm sm:text-base text-gray-700 font-medium">
-          <Link
-            href="/"
-            className={`transition-colors hover:text-blue-600 focus:text-blue-600 ${
-              pathname === "/" ? "text-blue-600" : ""
-            }`}
-            aria-current={pathname === "/" ? "page" : undefined}
-          >
-            Головна
-          </Link>
+  const mobileLinks = [
+    { href: "/", label: "Головна" },
+    ...navigation,
+    { href: "/join", label: "Приєднатись" },
+    { href: "/contacts", label: "Контакти" },
+  ].map((link) => ({ ...link, current: current(link.href) }));
+
+  return (
+    <header className="site-header">
+      <div className="site-shell site-header-inner">
+        <Brand />
+        <nav aria-label="Основна навігація" className="site-nav">
+          {navigation.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={current(href)}
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
+        <a className="site-telegram" href={telegramChannel}>
+          Telegram <ArrowUpRight aria-hidden="true" />
+        </a>
+        <MobileMenu links={mobileLinks} />
       </div>
     </header>
   );
