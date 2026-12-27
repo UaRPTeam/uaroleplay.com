@@ -6,21 +6,30 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "blog:setup": "node scripts/setup-blog.mjs"
   },
   "dependencies": {
     "@portabletext/react": "^5.0.0",
-    "@sanity/client": "^7.12.1",
-    "@sanity/image-url": "^1.2.0",
-    "embla-carousel-react": "^8.6.0",
-    "groq": "^4.14.2",
+    "@radix-ui/react-alert-dialog": "^1.2.8",
+    "@radix-ui/react-dialog": "^1.3.8",
+    "@radix-ui/react-select": "^2.5.3",
+    "@tiptap/extension-image": "^3.35.2",
+    "@tiptap/react": "^3.35.2",
+    "@tiptap/starter-kit": "^3.35.2",
+    "cloudinary": "^2.12.1",
+    "lucide-react": "^1.96.0",
     "next": "^16.0.7",
+    "pg": "^8.23.1",
     "react": "^19.2.1",
-    "react-dom": "^19.2.1"
+    "react-dom": "^19.2.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

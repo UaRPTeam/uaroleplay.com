@@ -1,0 +1,324 @@
+.field,
+.enhancedSelect,
+.fallbackSelect {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.input,
+.selectTrigger,
+.button,
+.fileAction,
+.checkBox input {
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  color: var(--ink);
+  font-family: inherit;
+}
+
+.input,
+.selectTrigger {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.55rem 0.7rem;
+  background: var(--paper);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.input[readonly] {
+  background: color-mix(in srgb, var(--ink) 6%, var(--paper));
+}
+
+.input[type="search"]::-webkit-search-cancel-button,
+.input[type="search"]::-webkit-search-decoration {
+  appearance: none;
+}
+
+.selectTrigger,
+.button,
+.fileAction,
+.disclosure summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.selectTrigger {
+  justify-content: space-between;
+  width: 100%;
+  text-align: start;
+  cursor: pointer;
+}
+
+.selectTrigger > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selectTrigger > svg,
+.selectItem > svg,
+.fileAction > svg,
+.button > svg,
+.disclosure summary > svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+
+.selectTrigger > svg {
+  color: var(--purple);
+}
+
+.selectTrigger[data-state="open"] > svg,
+.disclosure[open] summary > svg {
+  rotate: 180deg;
+}
+
+.button,
+.fileAction {
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  background: var(--paper);
+  font-size: 0.9rem;
+  font-weight: 750;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+}
+
+.button[data-tone="primary"],
+.button[data-tone="danger"] {
+  border-color: transparent;
+  background: var(--ink);
+  color: white;
+}
+
+.button[data-tone="danger"] {
+  background: #763b33;
+}
+
+.button[data-tone="quiet"] {
+  min-height: 36px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.85rem;
+}
+
+.button[aria-pressed="true"],
+.button:not(:disabled):hover,
+.selectTrigger:not(:disabled):hover,
+.selectTrigger[data-state="open"],
+.file:not(:has(input:disabled)):hover .fileAction {
+  background: color-mix(in srgb, var(--purple) 12%, var(--paper));
+}
+
+.button[data-tone="primary"]:not(:disabled):hover {
+  background: var(--purple);
+}
+
+.button[data-tone="danger"]:not(:disabled):hover {
+  background: #5a302a;
+}
+
+.button:disabled,
+.input:disabled,
+.selectTrigger:disabled,
+.checkbox:has(input:disabled),
+.file:has(input:disabled) {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.input:focus-visible,
+.button:focus-visible,
+.selectTrigger:focus-visible,
+.checkBox input:focus-visible,
+.disclosure summary:focus-visible,
+.file input:focus-visible + .fileAction {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
+.selectMenu {
+  z-index: 60;
+  width: max(var(--radix-select-trigger-width), 11rem);
+  max-width: var(--radix-select-content-available-width);
+  max-height: var(--radix-select-content-available-height);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  padding: 0.25rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0.5rem 1.4rem #18262525;
+}
+
+.selectItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem;
+  min-height: 42px;
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.3rem;
+  outline: 0;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.selectItem[data-highlighted] {
+  background: color-mix(in srgb, var(--purple) 13%, var(--paper));
+}
+
+.selectItem[data-state="checked"] {
+  color: var(--purple);
+  font-weight: 750;
+}
+
+.checkbox,
+.file {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.checkBox {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.checkBox input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  background: var(--paper);
+  cursor: inherit;
+}
+
+.checkBox input:checked {
+  border-color: var(--purple);
+  background: var(--purple);
+}
+
+.checkBox svg {
+  position: relative;
+  width: 0.85rem;
+  height: 0.85rem;
+  color: white;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.checkBox input:checked + svg {
+  opacity: 1;
+}
+
+.file {
+  flex-wrap: wrap;
+}
+
+.filename {
+  max-width: 100%;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.disclosure summary {
+  justify-content: space-between;
+  min-height: 44px;
+  width: 100%;
+  cursor: pointer;
+}
+
+.disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.dialogOverlay,
+.dialog {
+  position: fixed;
+  z-index: 70;
+}
+
+.dialogOverlay {
+  inset: 0;
+  background: #101d1e9e;
+}
+
+.dialog {
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(29rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: clamp(1rem, 4vw, 1.65rem);
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0.65rem 2.25rem #18262540;
+}
+
+.dialog h2 {
+  font: 700 1.65rem/1.1 var(--display);
+}
+
+.dialog p {
+  margin-top: 0.65rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.dialogActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 0.55rem;
+  margin-top: 1.3rem;
+}
+
+@media (scripting: none) {
+  .enhancedSelect { display: none; }
+}
+
+@media (forced-colors: active) {
+  .checkBox input:checked {
+    background: Highlight;
+    border-color: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .checkBox input:checked + svg {
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .selectItem[data-highlighted] {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}

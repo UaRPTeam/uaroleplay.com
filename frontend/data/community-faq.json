@@ -1,0 +1,1437 @@
+{
+  "_type": "faqSection",
+  "items": [
+    {
+      "_key": "5658e91895c3",
+      "_type": "faqItem",
+      "answer": [
+        {
+          "_key": "edafe343bada",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a0c3baeab51f",
+              "_type": "span",
+              "marks": [],
+              "text": "1. "
+            },
+            {
+              "_key": "7a76689dbc17",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "✦ Мова: "
+            },
+            {
+              "_key": "270d14838b16",
+              "_type": "span",
+              "marks": [],
+              "text": "Усі анкети, запити та профілі – лише українською. Використання р*сійської мови призведе до відмови в публікації або бана."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "fa7de6b9ec9e",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b6eb45940bcc",
+              "_type": "span",
+              "marks": [],
+              "text": "2. ✦"
+            },
+            {
+              "_key": "5b49bc88d50c",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": " Фандоми:"
+            },
+            {
+              "_key": "b1ba1885f7af",
+              "_type": "span",
+              "marks": [],
+              "text": " Фандоми росії та білорусі не публікуються. Фандоми Китаю дозволені лише у “Вільному пошуку” (https://telegram.me/ukrroleplay_chat)."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "9a0b17244cb0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "2bc904b2f409",
+              "_type": "span",
+              "marks": [],
+              "text": "3. ✦ "
+            },
+            {
+              "_key": "b8e070d079e9",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Коментарі: "
+            },
+            {
+              "_key": "beaf10286f46",
+              "_type": "span",
+              "marks": [],
+              "text": "Флуд, спам, образи, ненормативна лексика, дискримінація чи контент 18+ призведуть до миттєвого бана."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "4fcd33d3c349",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "af20e48f8bd2",
+              "_type": "span",
+              "marks": [],
+              "text": "4. ✦"
+            },
+            {
+              "_key": "7b8512b861bd",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": " Критика анкет: "
+            },
+            {
+              "_key": "b372a57134fa",
+              "_type": "span",
+              "marks": [],
+              "text": "Будь-які негативні коментарі щодо опублікованих анкет заборонені. Всі анкети проходять перевірку адміністрацією."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "4c614c00e997",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "f01b44dde718",
+              "_type": "span",
+              "marks": [],
+              "text": "5. ✦"
+            },
+            {
+              "_key": "0ff7ac2e4807",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": " Реклама"
+            },
+            {
+              "_key": "1b80f58573b0",
+              "_type": "span",
+              "marks": [],
+              "text": ": Реклама в коментарях заборонена без погодження з адміністрацією."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "41b12e9b6cf6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "0c9cdbce6164",
+              "_type": "span",
+              "marks": [],
+              "text": "\n"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ab86625f4051",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "dcfa598043d7",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "ПРАВИЛА ДЛЯ АНКЕТ"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "516a3c6bd436",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "61ee0a1b0f05",
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "5864116fa0da",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "9e00c762e548",
+              "_type": "span",
+              "marks": [],
+              "text": "📩 "
+            },
+            {
+              "_key": "2351d0332984",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Надсилати: "
+            },
+            {
+              "_key": "7ca8d0216979",
+              "_type": "span",
+              "marks": [],
+              "text": "@poshuk_rp_kotoryb"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "76adb101aa09",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "5db38b217ac2",
+              "_type": "span",
+              "marks": [],
+              "text": "📌 "
+            },
+            {
+              "_key": "166562a4c9f4",
+              "_type": "span",
+              "marks": [
+                "strong",
+                "80e01dfcd9d6"
+              ],
+              "text": "Шаблон анкет"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "80e01dfcd9d6",
+              "_type": "link",
+              "href": "https://telegram.me/poshuk_ukrroleplay/5"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "91a8751e7b61",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "45fef00a02ca",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "❓"
+            },
+            {
+              "_key": "ee4c1c65bfe8",
+              "_type": "span",
+              "marks": [
+                "strong",
+                "150e41ec7fc1"
+              ],
+              "text": "Гештеґи та що таке рейтинг"
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "150e41ec7fc1",
+              "_type": "link",
+              "href": "https://telegram.me/poshuk_ukrroleplay/9"
+            }
+          ],
+          "style": "normal"
+        },
+        {
+          "_key": "8aad9b4ba91f",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "8e045a6a2aa7",
+              "_type": "span",
+              "marks": [],
+              "text": "\n"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "27d2a1037401",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "7d1641ed0066",
+              "_type": "span",
+              "marks": [],
+              "text": "6. ✦"
+            },
+            {
+              "_key": "45412cc8154e",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": " Формат:"
+            },
+            {
+              "_key": "97376c6e7d3b",
+              "_type": "span",
+              "marks": [],
+              "text": " Анкета повинна відповідати шаблону, змінювати чи видаляти його пункти заборонено. Додаткові пункти можна додавати."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "f8199d7ead4c",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "2f42c125d571",
+              "_type": "span",
+              "marks": [],
+              "text": "7. ✦ "
+            },
+            {
+              "_key": "93d91e6a1e00",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Гештеґи"
+            },
+            {
+              "_key": "63f433fede87",
+              "_type": "span",
+              "marks": [],
+              "text": ": Мінімум 1 жанровий та 1 фандомний/оріджинал. Рейтинг також обов’язково вказується як гештеґ."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "35451372b15d",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "af306bc420b8",
+              "_type": "span",
+              "marks": [],
+              "text": "8. ✦"
+            },
+            {
+              "_key": "3827c2a74174",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": " Опис:"
+            },
+            {
+              "_key": "fb5878957581",
+              "_type": "span",
+              "marks": [],
+              "text": " Від 4 комп’ютерних або 8 телефонних рядків. Якщо сюжету немає, можна описати атмосферу та правила рольової."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "4049137d8067",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b9fa64754736",
+              "_type": "span",
+              "marks": [],
+              "text": "9. ✦ "
+            },
+            {
+              "_key": "7b7f500caec0",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Обмеження:"
+            },
+            {
+              "_key": "3784591fb710",
+              "_type": "span",
+              "marks": [],
+              "text": " Анкети, що на 80% складаються зі списків персонажів, не публікуються."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "d689c3dd75cf",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a9b6a4a1478f",
+              "_type": "span",
+              "marks": [],
+              "text": "10. ✦ "
+            },
+            {
+              "_key": "9901d3b9fb58",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Частота публікацій: "
+            },
+            {
+              "_key": "b26d98a12d68",
+              "_type": "span",
+              "marks": [],
+              "text": "Повторне розміщення однієї анкети – не частіше ніж раз на 7 днів."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "4eed4fa0757a",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "36613d84168b",
+              "_type": "span",
+              "marks": [],
+              "text": "11. ✦"
+            },
+            {
+              "_key": "3f9d9ba4d9f3",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": " Підписка:"
+            },
+            {
+              "_key": "5b78fa29285b",
+              "_type": "span",
+              "marks": [],
+              "text": " Для публікації анкети потрібно бути підписаним на "
+            },
+            {
+              "_key": "1ff1b303be4a",
+              "_type": "span",
+              "marks": [
+                "faa17670f7b5"
+              ],
+              "text": "канал"
+            },
+            {
+              "_key": "c2d5960e0a1a",
+              "_type": "span",
+              "marks": [],
+              "text": "."
+            }
+          ],
+          "markDefs": [
+            {
+              "_key": "faa17670f7b5",
+              "_type": "link",
+              "href": "https://telegram.me/poshuk_ukrroleplay"
+            }
+          ],
+          "style": "normal"
+        }
+      ],
+      "image": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-fffb85f5bc589d8355ffcc2b63ae50bffa66f04c-1280x1280-jpg",
+          "_type": "reference"
+        }
+      },
+      "imagePosition": "top",
+      "question": "Правила UaRP"
+    },
+    {
+      "_key": "68b334df09df",
+      "_type": "faqItem",
+      "answer": [
+        {
+          "_key": "fccc5a7deccc",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "5d3567f5448b",
+              "_type": "span",
+              "marks": [],
+              "text": "✦"
+            },
+            {
+              "_key": "591536536dac",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": " Гештеґи:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "f6bcb4cc301d",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "90dc7e3b70a4",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "(Обов'язкові:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "a8b0632f70f1",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "0c2574d193cd",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "• #рольова_група або #рольовий_флуд"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "4bbda7ba9cd7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "e9e7ea5af4a2",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "• #оріджинал або #(назва фандому)"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "d616ad47bb1d",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "4ba20902330d",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "• Рейтинг(вибрати тільки один) #G#PG13#R#NC17#NC21"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "bbfdabf293b7",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "9c2c69e7b4a9",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "• Жанри рольової)"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "e5afeb3fadc6",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "72be866677b1",
+              "_type": "span",
+              "marks": [],
+              "text": "\n"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "473c21f330e3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "7f32ca9c863f",
+              "_type": "span",
+              "marks": [],
+              "text": "✦ "
+            },
+            {
+              "_key": "30a7381f1ae5",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Опис:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "f8a094b5c427",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "6388146f3f5b",
+              "_type": "span",
+              "marks": [],
+              "text": "(Опишіть у цій графі сюжет вашої рольової і будь які інші деталі відносно неї. Якщо в рольовій групі нема сюжету, то опишіть ваші побажання для нових учасників, кого шукаєте, яка атмосфера в рольовій групі та інші її важливі деталі)"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "702aa5a0a35c",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "e63f1da0d77e",
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ac9e9181d8e0",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "d60833e91f4c",
+              "_type": "span",
+              "marks": [],
+              "text": "✦ "
+            },
+            {
+              "_key": "919d28cdc8a0",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Примітка"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "f91fd7b7ed96",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "92ae9253130c",
+              "_type": "span",
+              "marks": [],
+              "text": "✦ "
+            },
+            {
+              "_key": "e5fb5f676599",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Посилання"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "cfd077225ad3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "277458b222c2",
+              "_type": "span",
+              "marks": [],
+              "text": "✦"
+            },
+            {
+              "_key": "951088080cb7",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": " Світлина"
+            },
+            {
+              "_key": "44ebeaa3f486",
+              "_type": "span",
+              "marks": [],
+              "text": " 🐟"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "image": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-841ca11aef20a1d30c0a79127c570a7b97705a73-2556x2480-png",
+          "_type": "reference"
+        }
+      },
+      "imagePosition": "right",
+      "question": "АНКЕТА ДЛЯ ПОШУКУ УЧАСНИКІВ"
+    },
+    {
+      "_key": "99eb7485f8b5",
+      "_type": "faqItem",
+      "answer": [
+        {
+          "_key": "fa9d1b9cc06b",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ca96771a612e",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "Ми маємо власні рубрики, котрі ви можете знайти за гештегами:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "dea4dce56715",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "ee7b685422be",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "#життя_рольовика_меми"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "2d69dfefad3f",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "2253aceaa32b",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "#естетика_рольовика"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "e66ab65c7051",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "af130e43a8da",
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "56f9549aaef3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "9585a4c50a7e",
+              "_type": "span",
+              "marks": [],
+              "text": "✦ "
+            },
+            {
+              "_key": "885b39f180e9",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Вид анкети"
+            },
+            {
+              "_key": "218a616303ed",
+              "_type": "span",
+              "marks": [],
+              "text": ": #шукаю_співрола / #шукаю_адміністрацію / #шукаю_рольову_групу / #днд / #рольова_група / #рольовий_флуд;"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "183e7a73435e",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "6b4d6c7c6785",
+              "_type": "span",
+              "marks": [],
+              "text": "✦"
+            },
+            {
+              "_key": "4c704cedbf1c",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Жанри"
+            },
+            {
+              "_key": "91398af4b702",
+              "_type": "span",
+              "marks": [],
+              "text": ": #слеш / #фемслеш / #джен ;"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "e6fce76249f9",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "0963efa638b7",
+              "_type": "span",
+              "marks": [],
+              "text": "#пригоди / #детектив / #фантастика / #повсякденність / #романтика / #жахи / #темне_фентезі тощо."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "c553586c25b8",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "31a74806c60c",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "Ви завжди можете додати в анкету своїх жанрів, котрі краще описують ваш сюжет/побажання!"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "151370ace498",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "a9f8005af3aa",
+              "_type": "span",
+              "marks": [],
+              "text": "✦"
+            },
+            {
+              "_key": "74039b7f9ea0",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Рейтинг"
+            },
+            {
+              "_key": "2d807e719366",
+              "_type": "span",
+              "marks": [],
+              "text": ": #g / #pg13 / #r / #nc17 / #nc21"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "0736b36fa53a",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "872eb2f95cc0",
+              "_type": "span",
+              "marks": [],
+              "text": "✦"
+            },
+            {
+              "_key": "bf1962e9a98a",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": " Кількість рядків"
+            },
+            {
+              "_key": "3f0d6e4ce92a",
+              "_type": "span",
+              "marks": [],
+              "text": ": #багаторядник#середньорядник#малорядник"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "0e3bdf7b0839",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "3e214f8c1bda",
+              "_type": "span",
+              "marks": [],
+              "text": "✦ "
+            },
+            {
+              "_key": "fcb9796df5bb",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Гештеги фандому"
+            },
+            {
+              "_key": "fb515ec3db23",
+              "_type": "span",
+              "marks": [],
+              "text": ": Ви заповнюєте українською (також можете додати англійський гештег)"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "0c8265846c4a",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "94361af188b2",
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "f2fa5e34bcd9",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "e1b1ef2076f0",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "ЩО ТАКЕ РЕЙТИНГ?:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "c9b826892b33",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "9907f0f96471",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "Рейтинг потрібно вказувати для більшого розуміння який конент ви хочете відігрувати / чи який вас може чекати в рольовій. Контент"
+            },
+            {
+              "_key": "56127f419a78",
+              "_type": "span",
+              "marks": [],
+              "text": " для різної вікової авдиторії."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "ce797e087113",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "5745381fa81b",
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "0e6c5b725b66",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "fa38d8b78ba6",
+              "_type": "span",
+              "marks": [],
+              "text": "✦ "
+            },
+            {
+              "_key": "1b796179477d",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "#G — Відсутність вікового обмеження."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "00cc1027c06b",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b2c4e85417ab",
+              "_type": "span",
+              "marks": [],
+              "text": "✦ "
+            },
+            {
+              "_key": "4d9600633220",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "#PG13 — (parents strongly cautioned — суворий нагляд батьків) контент 13+"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "06a178c8ed5d",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "5143c046cf70",
+              "_type": "span",
+              "marks": [],
+              "text": "✦"
+            },
+            {
+              "_key": "4226f232e2a4",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "#R — Контент 13-17+, можливі описи та натяки на насильство, еротику, жорстокість, але не пряме висловлювання."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "101a51dc21a4",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "66cf0ac666b9",
+              "_type": "span",
+              "marks": [],
+              "text": "✦ "
+            },
+            {
+              "_key": "8c5d21c099a8",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "#NC17 — 18+ найпопулярніший рейтинг серед рольових. При ньому нема якихось конкретних правил, заперечення знімається з всього \"не дитячого\" контенту."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "1d4151d86479",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "37180fcfa385",
+              "_type": "span",
+              "marks": [],
+              "text": "✦ "
+            },
+            {
+              "_key": "b6c519b4b751",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "#NC21 —"
+            },
+            {
+              "_key": "a143d1f66c05",
+              "_type": "span",
+              "marks": [],
+              "text": " "
+            },
+            {
+              "_key": "89a6255e1cd9",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "Теж саме що й попереднє, але з підвищенним рівнем жорстокості."
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "image": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-daed7be459377a09833ce04258da383d7e03564d-512x512-png",
+          "_type": "reference"
+        }
+      },
+      "imagePosition": "left",
+      "question": "СПИСОК МОЖЛИВИХ СТАНДАРТНИХ ГЕШТЕГІВ"
+    },
+    {
+      "_key": "ec932e2c69b7",
+      "_type": "faqItem",
+      "answer": [
+        {
+          "_key": "7b49ff576cd5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "00fa9acdca0a",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "✦ Гештеґи:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "def1ae4a6db5",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "043645119206",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "(Обов'язкові:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "08c7bedeb3f3",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "2fea4ca84446",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "• #шукаю_співрола або #шукаю_рольову_групу"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b63e4e60b414",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "b7623b975117",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "• #оріджинал або #(назва фандому)"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "6d76bd57a692",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "75294129c18f",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "• Рейтинг(вибрати тількі пасуючі) #G#PG13#R#NC17#NC21"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "02d05f90ca4e",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "3853be889d76",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "• Бажані жанри"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "56cac5aa0a75",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "0ac06f6a745b",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "• #малорядник#середньорядник#багаторядник (обрати) )"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "010c46bec562",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "09dc8f9db982",
+              "_type": "span",
+              "marks": [],
+              "text": "\n"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "3d313cd2ae7f",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "4645e8ca43f0",
+              "_type": "span",
+              "marks": [],
+              "text": "✦ "
+            },
+            {
+              "_key": "c9122c264c60",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "Побажання:"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "b6a0801305cc",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "5b7eedc30c49",
+              "_type": "span",
+              "marks": [
+                "em"
+              ],
+              "text": "(Опишіть у цій графі ваші побажання до рольової, вашого співрола, якщо є, то опишіть свій сюжет для гри, фандоми. Пам'ятайте щоб теж розповісти про себе як рольовика: скільки ви пишете, чому віддаєте перевагу, табу, тощо.)"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "8b88771f6235",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "8f8ce85e7e0c",
+              "_type": "span",
+              "marks": [],
+              "text": ""
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "5c0aa81c998c",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "84c043bf060d",
+              "_type": "span",
+              "marks": [],
+              "text": "✦"
+            },
+            {
+              "_key": "f9fa376fe756",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": " Примітка"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "65987bad6121",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "900b13cbcebf",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "✦ Звертатися до"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        },
+        {
+          "_key": "37d43aaad90e",
+          "_type": "block",
+          "children": [
+            {
+              "_key": "0c94eb0c0395",
+              "_type": "span",
+              "marks": [
+                "strong"
+              ],
+              "text": "✦ Світлина:"
+            },
+            {
+              "_key": "6bc0052bfe84",
+              "_type": "span",
+              "marks": [],
+              "text": " 🐠"
+            }
+          ],
+          "markDefs": [],
+          "style": "normal"
+        }
+      ],
+      "image": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-841ca11aef20a1d30c0a79127c570a7b97705a73-2556x2480-png",
+          "_type": "reference"
+        }
+      },
+      "imagePosition": "bottom",
+      "question": "АНКЕТА ДЛЯ ПОШУКУ СПІВРОЛА"
+    }
+  ]
+}

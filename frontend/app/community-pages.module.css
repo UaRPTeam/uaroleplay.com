@@ -1,0 +1,81 @@
+.fundamentals,
+.contacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.fundamentals {
+  margin-top: 1.4rem;
+}
+
+.fundamentals section,
+.contacts section {
+  padding: 1.2rem 1rem 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.fundamentals svg,
+.contacts section > svg {
+  margin-bottom: 0.7rem;
+  color: var(--purple);
+}
+
+.fundamentals h3,
+.contacts h2 {
+  font: 700 clamp(1.45rem, 2.7vw, 2.3rem)/1.1 var(--display);
+  letter-spacing: -0.035em;
+}
+
+.fundamentals p,
+.questions p,
+.contacts p {
+  max-width: 50ch;
+  margin-top: 0.5rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.example {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(1.35rem, 5vw, 4.5rem);
+  align-items: start;
+  border-top: 1px solid var(--line);
+  padding-top: clamp(1.45rem, 4vw, 2.7rem);
+  scroll-margin-top: 1rem;
+}
+
+.example h2 + p {
+  margin-top: 0.85rem;
+}
+
+.questions details {
+  border-bottom: 1px solid var(--line);
+  padding-block: 0.4rem;
+}
+
+.questions summary {
+  padding-block: 0.45rem;
+  cursor: pointer;
+  font-weight: 750;
+}
+
+.questions p {
+  padding-bottom: 0.65rem;
+}
+
+.questions a,
+.contacts a {
+  margin-top: 0.65rem;
+}
+
+.contacts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 680px) {
+  .fundamentals,
+  .example,
+  .contacts { grid-template-columns: 1fr; }
+}

@@ -1,212 +1,116 @@
-import groq from "groq";
-import { unstable_cache } from "next/cache";
-import { client } from "../../client";
-import PostCatalogCard from "../../components/PostCatalogCard";
+import { FormButton, FormInput } from "../../components/forms/controls";
+import FormSelect from "../../components/forms/FormSelect";
+import { ArrowDown, ArrowRight, ArrowUpRight, Search } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import StoryHero, { storyArt } from "../../components/StoryHero";
+import StoryReveal from "../../components/StoryReveal";
+import { telegramChannel } from "../../community";
+import { ageLimits, genres, platforms, recruitmentLabels, searchGroups, type Group } from "./groups";
+import styles from "./catalog.module.css";
+import { publicPageMetadata } from "../../lib/site-metadata";
 
-export const revalidate = 300;
+export const metadata = publicPageMetadata({
+  path: "/catalog",
+  title: "Каталог рольових груп | UaRP",
+  description: "Знайди українськомовну текстову рольову групу за жанром, платформою та віковими обмеженнями.",
+});
 
-export const metadata = {
-  title: "Каталог | UaRP Blog",
-  description: "Каталог статей та матеріалів від UaRP Blog",
-};
+const plurals = new Intl.PluralRules("uk-UA");
+const groupLabels = { one: "групу", few: "групи", many: "груп", other: "групи" } as const;
 
-type Post = {
-  _id: string;
-  title: string;
-  slug: { current: string };
-  body?: Array<{
-    _type?: string;
-    style?: string;
-    children?: Array<{ _type?: string; text?: string }>;
-  }>;
-  hashtags?: Array<string | { category?: string; tags?: string[] }>;
-  hashtag?: string;
-  categories?: string[];
-  postStyle?: "tips" | "catalog" | "about";
-  pinToTop?: boolean;
-  mainImage?: string;
-};
-
-type PinnedPostsSettings = {
-  catalogPinnedPosts?: Array<{ _ref?: string }>;
-};
-
-type CatalogHashtag = {
-  tag: string;
-  categoryKey: string;
-};
-
-type PostBodyBlock = NonNullable<Post["body"]>[number];
-
-const getCatalogPageData = unstable_cache(
-  async () =>
-    client.fetch<{ pinnedSettings: PinnedPostsSettings | null; posts: Post[] }>(groq`
-      {
-        "pinnedSettings": *[_type == "pinnedPostsSettings" && _id == "pinnedPostsSettings"][0]{
-          catalogPinnedPosts
-        },
-        "posts": *[
-          _type == "post" &&
-          defined(slug.current) &&
-          (postStyle == "catalog" || "Каталог" in categories[]->title || "каталог" in categories[]->title)
-        ]
-          | order(publishedAt desc)
-          {
-            _id,
-            title,
-            slug,
-            hashtags,
-            hashtag,
-            "categories": categories[]->title,
-            postStyle,
-            pinToTop,
-            "mainImage": mainImage.asset->url,
-            body[] {
-              ...,
-            }
-          }
-      }
-    `),
-  ["catalog-page-data"],
-  { revalidate: 300 },
-);
-
-function getCatalogHashtags(post: Post) {
-  const collected: Array<CatalogHashtag & { priority: number; order: number }> = [];
-  let order = 0;
-
-  const addTag = (value: string | undefined, categoryKey: string, priority: number) => {
-    const tag = value?.trim();
-    if (!tag) return;
-    collected.push({ tag, categoryKey, priority, order });
-    order += 1;
-  };
-
-  if (Array.isArray(post.hashtags)) {
-    for (const item of post.hashtags) {
-      if (typeof item === "string") {
-        addTag(item, "default", 1);
-        continue;
-      }
-
-      if (item && Array.isArray(item.tags)) {
-        const categoryKey = item.category ?? "default";
-        const priority = categoryKey === "required" ? 0 : 1;
-        item.tags.forEach((tag) => addTag(tag, categoryKey, priority));
-      }
-    }
-  }
-
-  addTag(post.hashtag, "default", 1);
-
-  const bestByTag = new Map<string, CatalogHashtag & { priority: number; order: number }>();
-  collected.forEach((entry) => {
-    const existing = bestByTag.get(entry.tag);
-    if (!existing || entry.priority < existing.priority || (entry.priority === existing.priority && entry.order < existing.order)) {
-      bestByTag.set(entry.tag, entry);
-    }
-  });
-
-  return Array.from(bestByTag.values())
-    .sort((a, b) => a.priority - b.priority || a.order - b.order)
-    .map(({ tag, categoryKey }) => ({ tag, categoryKey }));
-}
-
-function getRatingHashtags(post: Post) {
-  if (!Array.isArray(post.hashtags)) return undefined;
-
-  for (const item of post.hashtags) {
-    if (
-      item &&
-      typeof item === "object" &&
-      item.category === "rating" &&
-      Array.isArray(item.tags)
-    ) {
-      const tags = item.tags.map((entry) => entry?.trim()).filter(Boolean) as string[];
-      if (tags.length) {
-        return Array.from(new Set(tags));
-      }
-    }
-  }
-
-  return undefined;
-}
-
-function getPostExcerpt(post: Post) {
-  const blocks = Array.isArray(post.body) ? post.body : [];
-  if (!blocks.length) return "";
-
-  const blockToText = (block: PostBodyBlock) =>
-    (block?.children ?? [])
-      .map((child) => child?.text ?? "")
-      .filter((text) => text.trim().length > 0)
-      .join("")
-      .trim();
-
-  const normalText = blocks
-    .filter((block) => block?._type === "block" && block?.style === "normal")
-    .map(blockToText)
-    .find((text) => text.length > 0);
-  if (normalText) return normalText;
-
-  const firstNonEmpty = blocks.map(blockToText).find((text) => text.length > 0);
-  return firstNonEmpty ?? "";
-}
-
-export default async function BlogPage() {
-  const data = await getCatalogPageData();
-  const pinnedSettings = data?.pinnedSettings ?? null;
-  const posts = data?.posts ?? [];
-
-  const pinnedOrder = (pinnedSettings?.catalogPinnedPosts ?? [])
-    .map((item) => item?._ref)
-    .filter((id): id is string => Boolean(id));
-  const postsById = new Map(posts.map((post) => [post._id, post]));
-  const orderedPinnedPosts = pinnedOrder
-    .map((id) => postsById.get(id))
-    .filter((post): post is Post => Boolean(post && post.pinToTop));
-  const orderedPinnedIds = new Set(orderedPinnedPosts.map((post) => post._id));
-  const remainingPinnedPosts = posts.filter((post) => post.pinToTop && !orderedPinnedIds.has(post._id));
-  const regularPosts = posts.filter((post) => !post.pinToTop);
-  const sortedPosts = [...orderedPinnedPosts, ...remainingPinnedPosts, ...regularPosts];
+function GroupCard({ group }: { group: Group }) {
+  const cover = group.cover;
 
   return (
-    <>
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-30 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/images/vecteezy_rainbow_pastel_blurred_background.svg')" }}
-      />
-      <main className="relative z-10 max-w-[1440px] mx-auto w-full px-3 sm:px-4 md:px-6 lg:px-12 py-8 md:py-10">
-        <h1 className="mb-10 text-center text-6xl uppercase leading-[0.9] text-gray-900 sm:mb-12 sm:text-7xl">
-          Каталог
-        </h1>
+    <article className={styles.card}>
+      {cover?.url && cover.dimensions && (
+        <div className={styles.cover}>
+          <Image
+            src={cover.url}
+            alt={cover.alt ?? ""}
+            width={cover.dimensions.width}
+            height={cover.dimensions.height}
+            sizes="(max-width: 640px) 90vw, 290px"
+          />
+        </div>
+      )}
+      <div className={styles.cardBody}>
+        <ul className={styles.genres} aria-label="Жанри">
+          {group.genres.map((genre) => <li key={genre}>{genres[genre]}</li>)}
+        </ul>
+        <h3>{group.name}</h3>
+        <p className={styles.description}>{group.description}</p>
+        <dl className={styles.details}>
+          <div><dt>Платформа</dt><dd>{platforms[group.platform]}</dd></div>
+          <div><dt>Вік</dt><dd>{ageLimits[group.ageLimit]}</dd></div>
+        </dl>
+        <p className={styles.recruitment}>{recruitmentLabels[group.recruitment]}</p>
+        <div className={styles.actions}>
+          <a href={group.communityUrl} className={styles.primary}>
+            Спільнота в {platforms[group.platform]} <ArrowUpRight aria-hidden="true" />
+            <span className="sr-only">, {group.name}</span>
+          </a>
+          <Link href={group.source} className={styles.textLink}>
+            Про гру <ArrowRight aria-hidden="true" /><span className="sr-only">, {group.name}</span>
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+}
 
-        {sortedPosts.length === 0 ? (
-          <p className="text-center text-gray-500">No posts published yet.</p>
-        ) : (
-          <div className="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-12">
-            {sortedPosts.map((post, index) => {
-              const isFeatured = index < 2;
-              const excerpt = getPostExcerpt(post);
+export default async function CatalogPage({ searchParams }: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const { q, genre, platform, age, matches, filtered } = searchGroups(await searchParams);
+  const quantity = groupLabels[plurals.select(matches.length) as keyof typeof groupLabels];
 
-              return (
-                <PostCatalogCard
-                  key={post._id}
-                  id={post._id}
-                  title={post.title}
-                  slug={post.slug.current}
-                  hashtags={getCatalogHashtags(post)}
-                  ratingHashtags={getRatingHashtags(post)}
-                  mainImage={post.mainImage}
-                  excerpt={excerpt}
-                  isFeatured={isFeatured}
-                />
-              );
-            })}
+  return (
+    <div className="story-page">
+      <StoryHero animate={!filtered} artwork={storyArt.atlas} title="Каталог рольових груп"
+        intro="Знайди спільноту для текстової гри українською. Обирай за жанром, платформою та віком.">
+        <a href="#catalog-results" className="story-button story-button--outline">До пошуку ігор <ArrowDown aria-hidden="true" /></a>
+      </StoryHero>
+      <StoryReveal className="story-frame story-body">
+        <section aria-labelledby="catalog-results-title" id="catalog-results" className={styles.directory}>
+          <form key={JSON.stringify([q, genre, platform, age])} action="/catalog" method="get"
+            className={styles.filters} role="search" aria-label="Пошук рольових груп">
+            <label className={styles.field}>
+              Пошук
+              <FormInput type="search" name="q" defaultValue={q} maxLength={100} placeholder="Назва або опис гри" />
+            </label>
+            <FormSelect name="genre" label="Жанр" initialValue={genre} options={genres} />
+            <FormSelect name="platform" label="Платформа" initialValue={platform} options={platforms} />
+            <FormSelect name="age" label="Вікове обмеження" initialValue={age} options={ageLimits} />
+            <FormButton type="submit" tone="primary"><Search aria-hidden="true" /> Знайти групи</FormButton>
+          </form>
+
+          <div className={styles.resultHeader}>
+            <h2 id="catalog-results-title">Знайдено {matches.length} {quantity}</h2>
+            {filtered && <Link href="/catalog" className={styles.textLink}>Скинути фільтри</Link>}
           </div>
-        )}
-      </main>
-    </>
+
+          {matches.length ? (
+            <ul className={styles.results} aria-labelledby="catalog-results-title">
+              {matches.map((group) => <li key={group.id}><GroupCard group={group} /></li>)}
+            </ul>
+          ) : (
+            <div className={styles.empty}>
+              <h3>{filtered ? "За цими умовами груп не знайдено" : "Каталог ще порожній"}</h3>
+              <p>{filtered ? "Спробуй інший запит або скинь фільтри." : "Оголошення про рольові ігри є в Telegram-каналі UaRP."}</p>
+            </div>
+          )}
+        </section>
+
+        <section className={styles.submit} aria-labelledby="catalog-submit-title">
+          <div>
+            <h2 id="catalog-submit-title" data-story-reveal="rise">Організовуєш рольову гру?</h2>
+            <p>Відкрий канал UaRP, прочитай правила в закріпленому дописі й подай анкету групи.</p>
+          </div>
+          <a href={telegramChannel} className={styles.primary}>Відкрити канал UaRP <ArrowUpRight aria-hidden="true" /></a>
+        </section>
+      </StoryReveal>
+    </div>
   );
 }

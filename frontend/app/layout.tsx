@@ -1,28 +1,17 @@
 import type { Metadata } from "next";
-import { Amatic_SC, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "./story.css";
+import "./story-motion.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const headingFont = Amatic_SC({
-  variable: "--font-heading",
-  subsets: ["latin", "cyrillic"],
-  weight: ["700"],
-});
+import { publicPageMetadata } from "../lib/site-metadata";
 
 export const metadata: Metadata = {
-  title: "UaRP — текстові рольові ігри",
-  description: "UaRP — простір українськомовних текстових рольових ігор",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://uaroleplay.com"),
+  ...publicPageMetadata({
+    path: "/",
+    title: "UaRP — текстові рольові ігри українською",
+  }),
 };
 
 export default function RootLayout({
@@ -32,15 +21,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="uk">
-      <body
-        suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} ${headingFont.variable} min-h-screen flex flex-col antialiased text-gray-900`}
-      >
+      <body className="antialiased">
+        <a className="skip-link" href="#main-content">До основного вмісту</a>
         <Header />
-        <main className="flex-1 pb-8">
-          <div className="max-w-[1440px] mx-auto w-full px-3 sm:px-4 md:px-6 lg:px-12 py-8 md:py-10 lg:py-14">
-            {children}
-          </div>
+        <main className="site-shell site-main" id="main-content" tabIndex={-1}>
+          {children}
         </main>
         <Footer />
       </body>
