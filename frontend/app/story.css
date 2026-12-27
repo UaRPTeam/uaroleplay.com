@@ -268,10 +268,6 @@ body:has(.story-page) .site-telegram:hover {
 }
 
 @media (max-width: 560px) {
-  body:has(.story-page) {
-    --story-nav-height: calc(2 * var(--story-nav-row) + 0.75rem + 1px);
-  }
-
   .story-frame {
     width: calc(100% - 2rem);
   }

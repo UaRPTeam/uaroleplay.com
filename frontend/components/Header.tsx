@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { telegramChannel } from "../community";
 import Brand from "./Brand";
+import MobileMenu from "./MobileMenu";
 
 const navigation = [
   { href: "/about", label: "Що таке ТРІ?" },
@@ -15,6 +16,17 @@ const navigation = [
 export default function Header() {
   const pathname = usePathname();
 
+  function current(href: string): "page" | "location" | undefined {
+    if (pathname === href) return "page";
+    if (pathname.startsWith(`${href}/`)) return "location";
+  }
+
+  const mobileLinks = [
+    { href: "/", label: "Головна" },
+    ...navigation,
+    { href: "/contacts", label: "Контакти" },
+  ].map((link) => ({ ...link, current: current(link.href) }));
+
   return (
     <header className="site-header">
       <div className="site-shell site-header-inner">
@@ -24,10 +36,7 @@ export default function Header() {
             <Link
               key={href}
               href={href}
-              aria-current={
-                pathname === href ? "page" :
-                pathname.startsWith(`${href}/`) ? "location" : undefined
-              }
+              aria-current={current(href)}
             >
               {label}
             </Link>
@@ -36,6 +45,7 @@ export default function Header() {
         <a className="site-telegram" href={telegramChannel}>
           Telegram <ArrowUpRight aria-hidden="true" />
         </a>
+        <MobileMenu links={mobileLinks} />
       </div>
     </header>
   );

@@ -146,19 +146,14 @@ body {
     padding-block: 1.5rem 3.5rem;
   }
 
-  .site-header-inner {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.25rem 0.85rem;
-    padding-top: 0.5rem;
-  }
-
-  .site-nav {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
   .site-footer nav {
     margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-header .site-nav,
+  .site-header .site-telegram {
+    display: none;
   }
 }
