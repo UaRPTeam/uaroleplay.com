@@ -1,0 +1,64 @@
+.scene {
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  padding: clamp(1.25rem, 3.5vw, 2rem);
+  background: #f4e8f1;
+}
+
+.location {
+  color: var(--purple);
+  font-size: 0.8rem;
+  font-weight: 750;
+}
+
+.opening {
+  margin-block: 0.65rem 1.35rem;
+  font: 1.35rem/1.45 var(--display);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.choices legend {
+  margin-bottom: 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 750;
+}
+
+.choices button {
+  min-height: 44px;
+  cursor: pointer;
+  border: 1px solid var(--purple);
+  border-radius: 0.4rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--paper);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.choices button:hover {
+  background: #f8f0fa;
+}
+
+.choices button[aria-pressed="true"] {
+  background: var(--purple);
+  color: white;
+}
+
+.turn {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  line-height: 1.55;
+}
+
+.turn strong {
+  display: block;
+  color: var(--purple);
+  font-size: 0.8rem;
+}

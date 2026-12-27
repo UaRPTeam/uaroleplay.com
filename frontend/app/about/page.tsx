@@ -1,7 +1,6 @@
 export const metadata = {
-  title: "About | UaRP Blog",
-  description:
-    "Learn more about the UaRP Blog — a project powered by Next.js and Sanity CMS.",
+  title: "Про UaRP | Текстові рольові ігри",
+  description: "Простір для україномовних рольовиків, спільних історій та пошуку співролів.",
 };
 
 export default function AboutPage() {

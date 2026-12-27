@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# UaRP frontend
 
-## Getting Started
+Next.js serves the landing page, public blog and the blog editor. PostgreSQL stores drafts and published articles.
 
-First, run the development server:
+## Configure
 
-```bash
+Set the following environment variables in `frontend/.env.local` for local development, or in the hosting environment for deployment:
+
+| Name | Value |
+| --- | --- |
+| `DATABASE_URL` | PostgreSQL connection string. For Neon, use the project’s connection string with TLS. |
+| `BLOG_ADMIN_PASSWORD` | A unique random password for the editorial team, at least 32 characters. |
+| `BLOG_SESSION_SECRET` | A separate random value of at least 32 characters for session signing. |
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary product environment name, required for cover uploads. |
+| `CLOUDINARY_API_KEY` | Cloudinary API key for the same environment. |
+| `CLOUDINARY_API_SECRET` | Cloudinary API secret. Keep it on the server. |
+
+Generate each secret separately with `openssl rand -hex 32`. Use HTTPS in production and share the editorial password through a password manager.
+
+## Set up and run
+
+From `frontend/`:
+
+```sh
+npm ci
+npm run blog:setup
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`blog:setup` creates the table and imports the three publicly available UaRP articles exported from Sanity. Their original slugs, publication dates, rich text and locally stored media are included. The import is transactional and can be rerun. It skips imported records by their original document ID, preserving edits made after migration. A slug collision with a separate record aborts the import for review. Private Sanity drafts were outside the public export.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open `/admin` to sign in. Save edits as drafts, then publish the saved draft from the publication panel. Readers see the last published copy until you publish the new draft. Removing a publication keeps an editable draft and its address. Existing cover images and author avatars are included in the import under `public/images/posts/`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To add or replace a cover, select a JPG, PNG or WebP of up to 3 MB in the editor, add an alternative description, and save the draft. The server verifies and optimizes the image before uploading it to `uarp/blog/covers` in Cloudinary. Publish the draft to show the new cover on the blog. If the Cloudinary variables are missing, the editor still saves articles and can use existing covers.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Before switching the live site to this version, initialize the production PostgreSQL database and verify that `/post` and the existing article URLs open there.

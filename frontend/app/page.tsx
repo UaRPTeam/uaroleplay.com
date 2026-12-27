@@ -1,40 +1,72 @@
-export default function Home() {
-  const comingSoonText = "Comming soon ...";
+import Image from "next/image";
+import Link from "next/link";
+import RoleplayScene from "../components/RoleplayScene";
+import { telegramChannel } from "../community";
+import styles from "./home.module.css";
 
+export default function Home() {
   return (
-    <section
-      className="relative min-h-[70vh] w-full overflow-hidden rounded-3xl bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: "url('/images/hero.jpeg')" }}
-    >
-      <div className="relative z-10 flex min-h-[70vh] items-center justify-center px-4 text-center">
-        <div>
-          <h1
-            className="text-5xl font-extrabold tracking-tight text-slate-900 sm:text-6xl lg:text-7xl"
-            style={{
-              textShadow: "0 2px 12px rgba(255,255,255,0.55)",
-              animation: "heroFadeUp 900ms ease-out both, heroSoftPulse 3s ease-in-out infinite",
-            }}
-          >
-            UaRP
-          </h1>
-          <p className="mt-4 text-2xl font-extrabold tracking-[0.08em] text-slate-800 sm:text-3xl">
-            {comingSoonText.split("").map((char, index) => (
-              <span
-                key={`${char}-${index}`}
-                className="inline-block"
-                style={{
-                  textShadow: "0 2px 10px rgba(255,255,255,0.45)",
-                  animation:
-                    "heroFadeUp 1200ms ease-out both, heroStrongGlow 2.6s ease-in-out infinite, pianoWave 1.8s ease-in-out infinite",
-                  animationDelay: `${index * 90}ms`,
-                }}
-              >
-                {char === " " ? "\u00A0" : char}
-              </span>
-            ))}
+    <div className={styles.home}>
+      <section className={styles.hero} aria-labelledby="home-title">
+        <div className={styles.intro}>
+          <p className={styles.kicker}>Текстові рольові ігри українською</p>
+          <h1 id="home-title">Історії, які пишемо разом.</h1>
+          <p className={styles.lead}>
+            Вигадуй персонажів, розігруй сцени в чаті та знаходь людей,
+            з якими захочеться написати наступний хід.
           </p>
+          <div className={styles.actions}>
+            <a className={styles.primary} href={telegramChannel}>
+              Знайти співролів <span aria-hidden="true">↗</span>
+            </a>
+            <a className={styles.secondary} href="#try-roleplay">
+              Спробувати хід <span aria-hidden="true">↓</span>
+            </a>
+          </div>
         </div>
-      </div>
-    </section>
+        <div className={styles.art}>
+          <Image
+            src="/images/hero.jpeg"
+            alt="Котик і жабка на сторінці зошита"
+            fill
+            preload
+            sizes="(max-width: 760px) 94vw, (max-width: 1200px) 50vw, 610px"
+            className={styles.heroImage}
+          />
+        </div>
+      </section>
+
+      <section className={styles.play} id="try-roleplay" aria-labelledby="play-title">
+        <div className={styles.explainer}>
+          <h2 id="play-title">Як грати словами?</h2>
+          <p>
+            У текстовій рольовій кожен пише за свого персонажа. Ти описуєш його
+            дії й репліки, а співгравці підхоплюють сцену своїми ходами.
+          </p>
+          <p>У цій сцені ти граєш за Міру. Обери, що вона зробить.</p>
+          <Link href="/about" className={styles.textLink}>
+            Докладніше про текстові рольові <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+        <RoleplayScene />
+      </section>
+
+      <section className={styles.next} aria-labelledby="next-title">
+        <div>
+          <h2 id="next-title">Готові зіграти разом?</h2>
+          <p>У Telegram можна знайти співгравців і рольові групи. Правила подачі анкети є в закріпленому дописі каналу.</p>
+          <a className={styles.textLink} href={telegramChannel}>
+            Відкрити канал UaRP <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div>
+          <h2>Поради для гравців</h2>
+          <p>Зазирни в блог UaRP за матеріалами про текстові рольові ігри.</p>
+          <Link className={styles.textLink} href="/post">
+            Читати блог <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
+    </div>
   );
 }

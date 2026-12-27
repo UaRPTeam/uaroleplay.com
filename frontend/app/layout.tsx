@@ -1,22 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "UaRP — текстові рольові ігри",
-  description: "UaRP — простір українськомовних текстових рольових ігор",
+  title: "UaRP — текстові рольові ігри українською",
+  description: "Дізнайся, як грати в текстові рольові, і знайди співгравців у спільноті UaRP.",
 };
 
 export default function RootLayout({
@@ -26,11 +15,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="uk">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-50 text-gray-900`}
-      >
+      <body className="antialiased">
+        <a className="skip-link" href="#main-content">До основного вмісту</a>
         <Header />
-        <main className="max-w-[1440px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
+        <main className="site-shell site-main" id="main-content" tabIndex={-1}>
           {children}
         </main>
         <Footer />

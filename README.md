@@ -28,13 +28,13 @@ Its goal is to make onboarding easier and share real experience from organizers 
 ## Tech Stack
 
 - **Frontend:** Next.js, React, Tailwind CSS
-- **Content/Data:** Sanity CMS + GROQ
+- **Content/Data:** PostgreSQL and the UaRP blog editor
 - **Language:** TypeScript
 
 ## Repository Structure
 
 - `frontend/` — Next.js user-facing website
-- `studio/` — Sanity Studio for content management
+- `frontend/app/admin/` — editorial workspace
 
 ## Getting Started
 
@@ -43,16 +43,11 @@ Its goal is to make onboarding easier and share real experience from organizers 
 ```bash
 cd frontend
 npm install
+npm run blog:setup
 npm run dev
 ```
 
-### Sanity Studio
-
-```bash
-cd studio
-npm install
-npm run dev
-```
+See [frontend setup](frontend/README.md) for the database migration and editor credentials.
 
 ## Notes
 
