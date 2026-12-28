@@ -1,6 +1,7 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Compass, Feather, MessagesSquare, Send, Users } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Compass, Send } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import MascotArt from "../components/MascotArt";
 import RoleplayScene from "../components/RoleplayScene";
 import StoryHero, { storyArt } from "../components/StoryHero";
 import StoryReveal from "../components/StoryReveal";
@@ -9,24 +10,24 @@ import styles from "./home.module.css";
 
 const destinations = [
   {
-    href: "/catalog", image: storyArt.atlas, Icon: Compass,
+    href: "/catalog", Icon: Compass, mascot: "map", tone: styles.atlasCard,
     title: "Каталог рольових груп",
     description: "Обирай за жанром, платформою та віком. Знайди світ, у якому тобі захочеться грати.",
     action: "Переглянути групи",
   },
   {
-    href: "/post", image: storyArt.journal, Icon: BookOpen,
+    href: "/post", Icon: BookOpen, mascot: "journal", tone: styles.journalCard,
     title: "Блог UaRP",
     description: "Читай про персонажів, ігрові формати й досвід українськомовних рольовиків.",
     action: "Читати блог",
   },
-];
+] as const;
 
 const steps = [
-  { Icon: Users, title: "Знайди співгравців", description: "Обери групу в каталозі або пошукай співролів у Telegram." },
-  { Icon: Feather, title: "Створи персонажа", description: "Вигадай, ким він є, чого хоче і що привело його в історію." },
-  { Icon: MessagesSquare, title: "Напиши перший хід", description: "Опиши дію чи репліку персонажа й дай співавторам підхопити сцену." },
-];
+  { mascot: "friends", title: "Знайди співгравців", description: "Обери групу в каталозі або пошукай співролів у Telegram." },
+  { mascot: "character", title: "Створи персонажа", description: "Вигадай, ким він є, чого хоче і що привело його в історію." },
+  { mascot: "quill", title: "Напиши перший хід", description: "Опиши дію чи репліку персонажа й дай співавторам підхопити сцену." },
+] as const;
 
 export default function Home() {
   return (
@@ -57,9 +58,9 @@ export default function Home() {
         <section aria-labelledby="destinations-title">
           <h2 id="destinations-title" className="story-title" data-story-reveal="rise">Знайди свою наступну історію</h2>
           <div className={styles.destinations}>
-            {destinations.map(({ href, image, Icon, title, description, action }) => (
-              <article key={href} className={styles.destination} data-story-reveal="art">
-                <Image src={image} fill alt="" sizes="(max-width: 680px) 92vw, 50vw" />
+            {destinations.map(({ href, Icon, mascot, tone, title, description, action }) => (
+              <article key={href} className={`${styles.destination} ${tone}`} data-story-reveal="art">
+                <MascotArt name={mascot} variant="banner" className={styles.destinationMascot} />
                 <div className={styles.destinationBody}>
                   <Icon className={styles.destinationIcon} aria-hidden="true" />
                   <h3>{title}</h3>
@@ -77,9 +78,9 @@ export default function Home() {
             <Link href="/about" className="story-inline-link">Докладніше про текстові рольові <ArrowRight aria-hidden="true" /></Link>
           </div>
           <ol className={styles.steps}>
-            {steps.map(({ Icon, title, description }) => (
-              <li key={title}>
-                <Icon aria-hidden="true" />
+            {steps.map(({ mascot, title, description }) => (
+              <li key={title} data-story-reveal="art">
+                <MascotArt name={mascot} variant="tile" />
                 <h3>{title}</h3>
                 <p>{description}</p>
               </li>
@@ -87,12 +88,13 @@ export default function Home() {
           </ol>
         </section>
 
-        <section className={styles.community} aria-labelledby="community-title">
+        <section className={`story-illustrated-callout ${styles.community}`} aria-labelledby="community-title">
           <div>
             <h2 id="community-title" className="story-title" data-story-reveal="rise">Шукаєш співролів?</h2>
             <p>У Telegram UaRP можна подати анкету, знайти співгравців або запросити людей у свою рольову.</p>
+            <a className="story-button" href={telegramChannel}><Send aria-hidden="true" /> Відкрити канал UaRP <ArrowUpRight aria-hidden="true" /></a>
           </div>
-          <a className="story-button" href={telegramChannel}><Send aria-hidden="true" /> Відкрити канал UaRP <ArrowUpRight aria-hidden="true" /></a>
+          <MascotArt name="lantern" variant="banner" />
         </section>
       </StoryReveal>
     </div>

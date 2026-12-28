@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { PortableText, type PortableTextBlock } from "@portabletext/react";
 import { Disclosure } from "../../components/forms/controls";
+import MascotArt from "../../components/MascotArt";
 import StoryHero, { storyArt } from "../../components/StoryHero";
 import { telegramChannel } from "../../community";
 import faq from "../../data/community-faq.json";
@@ -27,7 +28,10 @@ export default function JoinPage() {
         </a>
       </StoryHero>
       <section className={`story-frame story-body ${styles.questions}`} aria-labelledby="join-faq">
-        <h2 id="join-faq" className="story-title">Правила й анкети</h2>
+        <div className="story-illustrated-heading">
+          <h2 id="join-faq" className="story-title">Правила й анкети</h2>
+          <MascotArt name="questions" />
+        </div>
         <div>
           {faq.items.map((item) => (
             <Disclosure key={item._key} title={item.question}>

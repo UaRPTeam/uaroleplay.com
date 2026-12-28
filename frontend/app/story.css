@@ -276,3 +276,17 @@ body:has(.story-page) .site-telegram:hover {
     font-size: clamp(2.65rem, 10vw, 4.35rem);
   }
 }
+
+.story-illustrated-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(0.5rem, 2.5vw, 2rem);
+}
+
+.story-illustrated-callout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(0.55rem, 3vw, 2.25rem);
+}
