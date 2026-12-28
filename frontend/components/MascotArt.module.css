@@ -1,0 +1,44 @@
+.art {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.letter { --mascot-glow: #efbaaa; }
+.map { --mascot-glow: #afdbcb; }
+.journal { --mascot-glow: #ddc7ee; }
+.lantern { --mascot-glow: #f1d499; }
+.friends { --mascot-glow: #c9ddae; }
+.character { --mascot-glow: #e2c7ec; }
+.quill { --mascot-glow: #f3dfa3; }
+.questions { --mascot-glow: #f1c9b4; }
+
+.accent {
+  width: clamp(4.5rem, 11vw, 7.5rem);
+}
+
+.tile {
+  min-height: clamp(7rem, 13vw, 10rem);
+  overflow: hidden;
+  border-radius: 0.6rem;
+  background: radial-gradient(ellipse at 50% 62%, var(--mascot-glow), #fff8ea 76%);
+}
+
+.tile img {
+  width: clamp(7rem, 13vw, 10rem);
+}
+
+.banner {
+  width: clamp(6.5rem, 17vw, 12.8rem);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, var(--mascot-glow), transparent 68%);
+}

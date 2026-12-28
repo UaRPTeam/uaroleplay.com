@@ -1,6 +1,7 @@
 import { Disclosure } from "../../components/forms/controls";
-import { ArrowDown, ArrowRight, Feather, MessagesSquare, NotebookPen } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import MascotArt from "../../components/MascotArt";
 import RoleplayScene from "../../components/RoleplayScene";
 import StoryHero, { storyArt } from "../../components/StoryHero";
 import StoryReveal from "../../components/StoryReveal";
@@ -14,10 +15,10 @@ export const metadata = publicPageMetadata({
 });
 
 const fundamentals = [
-  { Icon: NotebookPen, title: "Твій персонаж", copy: "Вигадай героя й вирішуй, як він говорить, чого прагне та як реагує на події." },
-  { Icon: Feather, title: "Твій хід", copy: "Опиши репліку, дію чи думку персонажа. Одного короткого абзацу може бути достатньо." },
-  { Icon: MessagesSquare, title: "Спільна сцена", copy: "Співгравці відповідають за своїх персонажів. Наступні ходи разом змінюють перебіг історії." },
-];
+  { mascot: "character", title: "Твій персонаж", copy: "Вигадай героя й вирішуй, як він говорить, чого прагне та як реагує на події." },
+  { mascot: "quill", title: "Твій хід", copy: "Опиши репліку, дію чи думку персонажа. Одного короткого абзацу може бути достатньо." },
+  { mascot: "friends", title: "Спільна сцена", copy: "Співгравці відповідають за своїх персонажів. Наступні ходи разом змінюють перебіг історії." },
+] as const;
 
 const questions = [
   { question: "Чи потрібен досвід?", answer: "Можна почати з короткої сцени. Запитай співгравців, якого темпу й обсягу ходів вони очікують." },
@@ -38,9 +39,9 @@ export default function AboutPage() {
         <section aria-labelledby="fundamentals">
           <h2 className="story-title" id="fundamentals" data-story-reveal="rise">Як це працює</h2>
           <div className={styles.fundamentals}>
-            {fundamentals.map(({ Icon, title, copy }) => (
-              <section key={title}>
-                <Icon aria-hidden="true" />
+            {fundamentals.map(({ mascot, title, copy }) => (
+              <section key={title} data-story-reveal="art">
+                <MascotArt name={mascot} variant="tile" />
                 <h3>{title}</h3>
                 <p>{copy}</p>
               </section>
@@ -50,14 +51,20 @@ export default function AboutPage() {
 
         <section className={styles.example} id="roleplay-example" aria-labelledby="example-title">
           <div>
-            <h2 className="story-title" id="example-title" data-story-reveal="rise">Одна сцена.<br />Два співавтори.</h2>
+            <div className="story-illustrated-heading">
+              <h2 className="story-title" id="example-title" data-story-reveal="rise">Одна сцена.<br />Два співавтори.</h2>
+              <MascotArt name="letter" />
+            </div>
             <p className="story-lead">У книгарні Міра отримує дивного листа. Зроби хід за неї та подивись, як книгар відповість.</p>
           </div>
           <RoleplayScene />
         </section>
 
         <section className={styles.example} aria-labelledby="questions-title">
-          <h2 className="story-title" id="questions-title" data-story-reveal="rise">Перед першою грою</h2>
+          <div className="story-illustrated-heading">
+            <h2 className="story-title" id="questions-title" data-story-reveal="rise">Перед першою грою</h2>
+            <MascotArt name="questions" />
+          </div>
           <div className={styles.questions}>
             {questions.map(({ question, answer }) => (
               <Disclosure key={question} title={question}>

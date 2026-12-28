@@ -3,6 +3,7 @@ import FormSelect from "../../components/forms/FormSelect";
 import { ArrowDown, ArrowRight, ArrowUpRight, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import MascotArt from "../../components/MascotArt";
 import StoryHero, { storyArt } from "../../components/StoryHero";
 import StoryReveal from "../../components/StoryReveal";
 import { telegramChannel } from "../../community";
@@ -74,6 +75,10 @@ export default async function CatalogPage({ searchParams }: {
       </StoryHero>
       <StoryReveal className="story-frame story-body">
         <section aria-labelledby="catalog-results-title" id="catalog-results" className={styles.directory}>
+          <div className="story-illustrated-heading">
+            <h2 className="story-title" id="catalog-results-title">Пошук рольових груп</h2>
+            <MascotArt name="map" />
+          </div>
           <form key={JSON.stringify([q, genre, platform, age])} action="/catalog" method="get"
             className={styles.filters} role="search" aria-label="Пошук рольових груп">
             <label className={styles.field}>
@@ -87,7 +92,7 @@ export default async function CatalogPage({ searchParams }: {
           </form>
 
           <div className={styles.resultHeader}>
-            <h2 id="catalog-results-title">Знайдено {matches.length} {quantity}</h2>
+            <p>Знайдено {matches.length} {quantity}</p>
             {filtered && <Link href="/catalog" className={styles.textLink}>Скинути фільтри</Link>}
           </div>
 
@@ -103,12 +108,13 @@ export default async function CatalogPage({ searchParams }: {
           )}
         </section>
 
-        <section className={styles.submit} aria-labelledby="catalog-submit-title">
+        <section className={`story-illustrated-callout ${styles.submit}`} aria-labelledby="catalog-submit-title">
           <div>
             <h2 id="catalog-submit-title" data-story-reveal="rise">Організовуєш рольову гру?</h2>
             <p>Відкрий канал UaRP, прочитай правила в закріпленому дописі й подай анкету групи.</p>
+            <a href={telegramChannel} className={styles.primary}>Відкрити канал UaRP <ArrowUpRight aria-hidden="true" /></a>
           </div>
-          <a href={telegramChannel} className={styles.primary}>Відкрити канал UaRP <ArrowUpRight aria-hidden="true" /></a>
+          <MascotArt name="lantern" variant="banner" />
         </section>
       </StoryReveal>
     </div>

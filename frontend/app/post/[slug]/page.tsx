@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { PortableText, type PortableTextComponents } from "@portabletext/react";
 import { legacyAlignments } from "../../../lib/blog-types";
 import { publicPageMetadata } from "../../../lib/site-metadata";
+import MascotArt from "../../../components/MascotArt";
 import StoryHero, { storyArt } from "../../../components/StoryHero";
 import PostByline from "../PostByline";
 import { getPost, postTitle, readingTime, type PostImage } from "../posts";
@@ -85,6 +86,10 @@ export default async function PostDetailsPage({ params }: PageProps) {
 
       <div className={`story-frame ${styles.articleColumn} ${styles.prose}`}>
         <PortableText value={post.body ?? []} components={portableTextComponents} />
+      </div>
+      <div className={`story-frame ${styles.articleColumn} ${styles.articleEnd}`}>
+        <Link href="/post" className="story-inline-link"><ArrowLeft aria-hidden="true" /> Усі статті блогу</Link>
+        <MascotArt name="journal" />
       </div>
     </article>
   );

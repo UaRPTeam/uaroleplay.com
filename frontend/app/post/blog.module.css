@@ -232,3 +232,13 @@
     width: min(100%, 12rem);
   }
 }
+
+.articleEnd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  margin-block: 0 clamp(2rem, 5vw, 4rem);
+  padding-block: 0;
+}

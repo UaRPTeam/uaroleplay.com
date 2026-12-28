@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import MascotArt from "../../components/MascotArt";
 import StoryHero, { storyArt } from "../../components/StoryHero";
 import StoryReveal from "../../components/StoryReveal";
 import PostByline from "./PostByline";
@@ -54,6 +55,10 @@ export default async function BlogPage() {
       <StoryHero artwork={storyArt.journal} title="Блог UaRP"
         intro="Поради для гравців і матеріали українськомовної рольової спільноти." />
       <StoryReveal className={`story-frame story-body ${styles.blog}`}>
+        <div className="story-illustrated-heading">
+          <h2 className="story-title" data-story-reveal="rise">Статті блогу</h2>
+          <MascotArt name="journal" />
+        </div>
         {featured && <PostCard post={featured} featured />}
         {remainingPosts.length > 0 && (
           <ul className={styles.postList} aria-label="Статті блогу">

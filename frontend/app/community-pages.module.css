@@ -11,18 +11,13 @@
 
 .fundamentals section,
 .contacts section {
-  padding: 1.2rem 1rem 0 0;
+  padding-top: 0.85rem;
   border-top: 1px solid var(--line);
-}
-
-.fundamentals svg,
-.contacts section > svg {
-  margin-bottom: 0.7rem;
-  color: var(--purple);
 }
 
 .fundamentals h3,
 .contacts h2 {
+  margin-top: 0.85rem;
   font: 700 clamp(1.45rem, 2.7vw, 2.3rem)/1.1 var(--display);
   letter-spacing: -0.035em;
 }
@@ -46,7 +41,7 @@
   scroll-margin-top: 1rem;
 }
 
-.example h2 + p {
+.example > div:first-child > p {
   margin-top: 0.85rem;
 }
 
