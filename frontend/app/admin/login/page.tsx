@@ -1,10 +1,10 @@
 import { redirect } from "next/navigation";
-import { adminConfigured, hasAdminSession } from "../../../lib/admin-auth";
+import { adminConfigured, getAdminSession } from "../../../lib/admin-auth";
 import LoginForm from "./LoginForm";
 import styles from "../admin.module.css";
 
 export default async function LoginPage() {
-  if (await hasAdminSession()) redirect("/admin/posts");
+  if (await getAdminSession()) redirect("/admin");
 
   return (
     <section className={styles.login}>

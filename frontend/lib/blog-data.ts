@@ -1,17 +1,6 @@
-import { Pool } from "pg";
+import { getPool } from "./db";
 import importedPosts from "../data/imported-posts.json";
 import type { BlogContent } from "./blog-types";
-
-type BlogGlobal = typeof globalThis & { blogPool?: Pool };
-
-function getPool() {
-  const connectionString = process.env.DATABASE_URL;
-  if (!connectionString) throw new Error("DATABASE_URL is required to load the blog.");
-
-  const runtime = globalThis as BlogGlobal;
-  runtime.blogPool ??= new Pool({ connectionString, max: 5 });
-  return runtime.blogPool;
-}
 
 export type BlogRecord = {
   id: string;
@@ -53,13 +42,17 @@ export async function findPublished(slug: string) {
   return rows[0] ?? null;
 }
 
-export async function listAdminPosts(search: string) {
+export type AdminPostStatus = "" | "draft" | "published" | "changed";
+
+export async function listAdminPosts(search: string, status: AdminPostStatus = "") {
   const { rows } = await getPool().query<BlogRecord>(
     `SELECT id, slug, version, updated_at, draft, published FROM blog_posts
-     WHERE $1 = '' OR strpos(lower(coalesce(draft->>'title', published->>'title', '')), lower($1)) > 0
-       OR strpos(lower(slug), lower($1)) > 0
+     WHERE ($1 = '' OR strpos(lower(coalesce(draft->>'title', published->>'title', '')), lower($1)) > 0
+       OR strpos(lower(slug), lower($1)) > 0)
+       AND ($2 = '' OR CASE WHEN published IS NULL THEN 'draft'
+                            WHEN draft IS NOT NULL THEN 'changed' ELSE 'published' END = $2)
      ORDER BY updated_at DESC, id`,
-    [search]
+    [search, status]
   );
   return rows;
 }

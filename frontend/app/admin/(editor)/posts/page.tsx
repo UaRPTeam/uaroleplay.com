@@ -1,3 +1,4 @@
+import FormSelect from "../../../../components/forms/FormSelect";
 import { FormButton, FormInput } from "../../../../components/forms/controls";
 import Link from "next/link";
 import { requireAdmin } from "../../../../lib/admin-auth";
@@ -6,6 +7,8 @@ import { formatDate, postTitle } from "../../../post/posts";
 import { DataTable } from "../../DataTable";
 import { publicationLabels, publicationState } from "../../PublicationPanel";
 import styles from "../../admin.module.css";
+
+const statusOptions = { draft: publicationLabels.draft, published: publicationLabels.published, changed: publicationLabels.changed };
 
 const columns = [
   {
@@ -41,12 +44,13 @@ const columns = [
 ];
 
 export default async function AdminPosts({ searchParams }: {
-  searchParams: Promise<{ q?: string | string[] }>;
+  searchParams: Promise<{ q?: string | string[]; status?: string }>;
 }) {
   await requireAdmin();
-  const { q } = await searchParams;
+  const { q, status: selectedStatus } = await searchParams;
   const query = typeof q === "string" ? q.trim().slice(0, 180) : "";
-  const rows = await listAdminPosts(query);
+  const status = selectedStatus === "draft" || selectedStatus === "published" || selectedStatus === "changed" ? selectedStatus : "";
+  const rows = await listAdminPosts(query, status);
 
   return (
     <section className={styles.workspace}>
@@ -57,11 +61,12 @@ export default async function AdminPosts({ searchParams }: {
       <form className={styles.search} role="search">
         <label htmlFor="article-search">Пошук за заголовком або адресою</label>
         <FormInput type="search" id="article-search" name="q" maxLength={180} defaultValue={query} />
-        <FormButton type="submit">Шукати</FormButton>
-        {query && <Link className={styles.textLink} href="/admin/posts">Очистити пошук</Link>}
+        <FormSelect key={status} name="status" label="Статус" initialValue={status} options={statusOptions} />
+        <FormButton type="submit">Застосувати</FormButton>
+        {(query || status) && <Link className={styles.textLink} href="/admin/posts">Скинути фільтри</Link>}
       </form>
       <DataTable caption="Статті блогу" columns={columns} rows={rows}
-        emptyText={query ? "За цим запитом нічого не знайдено." : "Створіть першу статтю блогу."} />
+        emptyText={query || status ? "За цим запитом нічого не знайдено." : "Створіть першу статтю блогу."} />
     </section>
   );
 }

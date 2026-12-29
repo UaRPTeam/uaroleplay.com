@@ -1,53 +1,111 @@
-import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { cookies } from "next/headers";
+import { createHash, randomBytes } from "node:crypto";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { cache } from "react";
+import { verifyAdminPassword } from "./admin-password.mjs";
+import { hasAdminPermission, type AdminPermission, type AdminRole } from "./admin-permissions";
+import { getPool } from "./db";
 
-const cookieName = "uarp_editor";
-const maxAge = 8 * 60 * 60;
+const cookieName = "uarp_admin";
+const maxAge = 24 * 60 * 60;
+const tokenPattern = /^[\w-]{43}$/;
+
+type Admin = { id: string; email: string; role: AdminRole };
+type LoginAccount = { id: string; password_hash: string; active: boolean };
 
 export function adminConfigured() {
-  return Boolean(process.env.DATABASE_URL) &&
-    (process.env.BLOG_ADMIN_PASSWORD?.length ?? 0) >= 32 &&
-    (process.env.BLOG_SESSION_SECRET?.length ?? 0) >= 32;
+  return Boolean(process.env.DATABASE_URL);
 }
 
-function matches(left: string, right: string) {
-  const digest = (value: string) => createHash("sha256").update(value).digest();
-  return timingSafeEqual(digest(left), digest(right));
+function digest(value: string) {
+  return createHash("sha256").update(value).digest("hex");
 }
 
-function sign(message: string) {
-  return createHmac("sha256", process.env.BLOG_SESSION_SECRET!).update(message).digest("base64url");
+async function reserveAttempt(key: string, limit: number) {
+  const { rows } = await getPool().query<{ allowed: boolean }>(
+    `INSERT INTO admin_login_attempts (key, attempts, expires_at)
+     VALUES ($1, 1, now() + interval '15 minutes')
+     ON CONFLICT (key) DO UPDATE SET
+       attempts = CASE WHEN admin_login_attempts.expires_at <= now() THEN 1
+                       ELSE least(admin_login_attempts.attempts + 1, $2::integer + 1) END,
+       expires_at = CASE WHEN admin_login_attempts.expires_at <= now() THEN excluded.expires_at
+                         ELSE admin_login_attempts.expires_at END
+     RETURNING attempts <= $2::integer AS allowed`,
+    [key, limit],
+  );
+  return rows[0].allowed;
 }
 
-export async function startAdminSession(password: string) {
-  if (!adminConfigured() || !matches(password, process.env.BLOG_ADMIN_PASSWORD!)) {
-    return false;
-  }
+export async function startAdminSession(email: string, password: string) {
+  if (!adminConfigured()) return false;
 
-  const payload = `${Math.floor(Date.now() / 1000) + maxAge}.${randomBytes(24).toString("base64url")}`;
-  (await cookies()).set(cookieName, `${payload}.${sign(payload)}`, {
+  const requestHeaders = await headers();
+  const address = process.env.VERCEL ? requestHeaders.get("x-vercel-forwarded-for")?.split(",")[0]?.trim() : null;
+  const accountKey = digest(`account:${email}`);
+  const addressKey = digest(`address:${address || "local"}`);
+  if (!await reserveAttempt(addressKey, 60) ||
+      !await reserveAttempt(accountKey, 10)) return false;
+
+  const pool = getPool();
+  const { rows: [account] } = await pool.query<LoginAccount>(
+    "SELECT id, password_hash, active FROM admin_accounts WHERE email = $1",
+    [email],
+  );
+  const verified = await verifyAdminPassword(password, account?.password_hash);
+  if (!verified || !account?.active) return false;
+
+  const token = randomBytes(32).toString("base64url");
+  const result = await pool.query(
+    `WITH signed_in AS (
+       UPDATE admin_accounts SET last_login_at = now()
+       WHERE id = $1 AND password_hash = $2 AND email = $3 AND active RETURNING id
+     )
+     INSERT INTO admin_sessions (token_hash, account_id, expires_at)
+     SELECT $4, id, now() + ($5::integer * interval '1 second') FROM signed_in`,
+    [account.id, account.password_hash, email, digest(token), maxAge],
+  );
+  if (!result.rowCount) return false;
+
+  await Promise.all([
+    pool.query("DELETE FROM admin_sessions WHERE expires_at <= now()"),
+    pool.query("DELETE FROM admin_login_attempts WHERE key = $1 OR expires_at <= now()", [accountKey]),
+    pool.query("UPDATE admin_login_attempts SET attempts = greatest(attempts - 1, 0) WHERE key = $1 AND expires_at > now()", [addressKey]),
+  ]);
+
+  (await cookies()).set(cookieName, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
+    sameSite: "lax",
     path: "/admin",
     maxAge,
   });
   return true;
 }
 
-export async function hasAdminSession() {
-  if (!adminConfigured()) return false;
-  const cookie = (await cookies()).get(cookieName)?.value ?? "";
-  const [expiry, nonce, signature, extra] = cookie.split(".");
-  return !extra && Boolean(nonce && signature) && Number(expiry) > Date.now() / 1000 &&
-    matches(signature, sign(`${expiry}.${nonce}`));
-}
+export const getAdminSession = cache(async () => {
+  if (!adminConfigured()) return null;
+  const token = (await cookies()).get(cookieName)?.value;
+  if (!token || !tokenPattern.test(token)) return null;
+  const { rows } = await getPool().query<Admin>(
+    `SELECT a.id, a.email, a.role FROM admin_sessions s JOIN admin_accounts a ON a.id = s.account_id
+     WHERE s.token_hash = $1 AND s.expires_at > now() AND a.active`,
+    [digest(token)],
+  );
+  return rows[0] ?? null;
+});
 
-export async function requireAdmin() {
-  if (!await hasAdminSession()) redirect("/admin/login");
+export async function requireAdmin(permission: AdminPermission = "managePosts") {
+  const admin = await getAdminSession();
+  if (!admin) redirect("/admin/login");
+  if (!hasAdminPermission(admin.role, permission)) redirect("/admin/forbidden");
+  return admin;
 }
 
 export async function endAdminSession() {
-  (await cookies()).set(cookieName, "", { path: "/admin", maxAge: 0 });
+  const store = await cookies();
+  const token = store.get(cookieName)?.value;
+  if (adminConfigured() && token && tokenPattern.test(token)) {
+    await getPool().query("DELETE FROM admin_sessions WHERE token_hash = $1", [digest(token)]);
+  }
+  store.set(cookieName, "", { path: "/admin", maxAge: 0 });
 }
