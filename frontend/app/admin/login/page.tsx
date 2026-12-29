@@ -4,7 +4,7 @@ import LoginForm from "./LoginForm";
 import styles from "../admin.module.css";
 
 export default async function LoginPage() {
-  if (await getAdminSession()) redirect("/admin");
+  if (await getAdminSession()) redirect("/admin/overview");
 
   return (
     <section className={styles.login}>
