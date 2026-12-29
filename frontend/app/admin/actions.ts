@@ -3,6 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { z } from "zod";
 import { startAdminSession, requireAdmin, endAdminSession } from "../../lib/admin-auth";
 import { createDraft, findAdminPost, publishDraft, saveDraft, unpublishPost } from "../../lib/blog-data";
 import { emptyContent } from "../../lib/blog-types";
@@ -13,12 +14,15 @@ import { CoverUploadError, discardUploadedCover, uploadPostCover } from "../../l
 export type ActionResult = { error: string };
 
 export async function signIn(_: ActionResult, form: FormData): Promise<ActionResult> {
+  const rawEmail = form.get("email");
+  const email = z.email().max(254).safeParse(typeof rawEmail === "string" ? rawEmail.trim().toLowerCase() : rawEmail);
   const password = form.get("password");
-  if (typeof password !== "string" || password.length > 512 || !await startAdminSession(password)) {
-    return { error: "Не вдалося увійти. Перевірте пароль." };
+  if (!email.success || typeof password !== "string" || !password || password.length > 512 ||
+      !await startAdminSession(email.data, password)) {
+    return { error: "Не вдалося увійти. Перевірте адресу й пароль або спробуйте пізніше." };
   }
 
-  redirect("/admin/posts");
+  redirect("/admin");
 }
 
 export async function signOut() {
