@@ -4,19 +4,20 @@ Next.js serves the landing page, public blog and the blog editor. PostgreSQL sto
 
 ## Configure
 
-Set the following environment variables in `frontend/.env.local` for local development, or in the hosting environment for deployment:
+Copy `.env.example` to `.env.local` for local development and fill in the values below. Set runtime variables in the hosting environment for deployment.
 
 | Name | Value |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Optional public origin for social previews. Defaults to `https://uaroleplay.com`. |
-| `DATABASE_URL` | PostgreSQL connection string. For Neon, use the project’s connection string with TLS. |
-| `BLOG_ADMIN_PASSWORD` | A unique random password for the editorial team, at least 32 characters. |
-| `BLOG_SESSION_SECRET` | A separate random value of at least 32 characters for session signing. |
+| `DATABASE_URL` | Pooled PostgreSQL connection string with TLS for Next.js. |
+| `DATABASE_URL_UNPOOLED` | Direct PostgreSQL connection string with TLS for Drizzle migrations and the article import. These commands use `DATABASE_URL` if the direct URL is absent. |
+| `BLOG_ADMIN_EMAIL` | Email for the superadmin provisioning command. |
+| `BLOG_ADMIN_PASSWORD` | Superadmin password for provisioning, 32–512 characters. |
 | `CLOUDINARY_CLOUD_NAME` | Cloudinary product environment name, required for cover uploads. |
 | `CLOUDINARY_API_KEY` | Cloudinary API key for the same environment. |
 | `CLOUDINARY_API_SECRET` | Cloudinary API secret. Keep it on the server. |
 
-Generate each secret separately with `openssl rand -hex 32`. Use HTTPS in production and share the editorial password through a password manager.
+Generate a superadmin password with `openssl rand -hex 32`. Use HTTPS in production. The provisioning variables are only needed for the CLI. The deployed app reads accounts and sessions from PostgreSQL.
 
 ## Set up and run
 
@@ -25,12 +26,17 @@ From `frontend/`:
 ```sh
 npm ci
 npm run blog:setup
+npm run admin:account
 npm run dev
 ```
 
-`blog:setup` creates the table and imports the three publicly available UaRP articles exported from Sanity. Their original slugs, publication dates, rich text and locally stored media are included. The import is transactional and can be rerun. It skips imported records by their original document ID, preserving edits made after migration. A slug collision with a separate record aborts the import for review. Private Sanity drafts were outside the public export.
+`blog:setup` applies the Drizzle migrations and imports the three publicly available UaRP articles exported from Sanity. Their original slugs, publication dates, rich text and locally stored media are included. The import is transactional and can be rerun. It skips imported records by their original document ID, preserving edits made after migration. A slug collision with a separate record aborts the import for review. Private Sanity drafts were outside the public export.
 
-Open `/admin` to sign in. Save edits as drafts, then publish the saved draft from the publication panel. Readers see the last published copy until you publish the new draft. Removing a publication keeps an editable draft and its address. Existing cover images and author avatars are included in the import under `public/images/posts/`.
+Update `db/schema.ts` for schema changes. Run `npm run db:generate -- --name=<change>` to generate a migration, review the files in `drizzle/`, then apply them with `npm run db:migrate`. The initial migration also enrolls databases that already have the original `blog_posts` table.
+
+Open `/admin` and sign in with an email and password. Superadmins manage editor accounts, and both roles manage articles. Superadmins are provisioned through `npm run admin:account`. Use `npm run admin:account -- --reset` to reset an existing superadmin password and revoke its sessions. The account dashboard can create, disable, or reset an editor. Account edits revoke that editor’s existing sessions.
+
+Save edits as drafts, then publish the saved draft from the publication panel. Readers see the last published copy until you publish the new draft. Removing a publication keeps an editable draft and its address. Existing cover images and author avatars are included in the import under `public/images/posts/`.
 
 To add or replace a cover, select a JPG, PNG or WebP of up to 3 MB in the editor, add an alternative description, and save the draft. The server verifies and optimizes the image before uploading it to `uarp/blog/covers` in Cloudinary. Publish the draft to show the new cover on the blog. If the Cloudinary variables are missing, the editor still saves articles and can use existing covers.
 

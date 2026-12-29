@@ -8,18 +8,16 @@ try {
   if (error.code !== "ENOENT") throw error;
 }
 
-if (!process.env.DATABASE_URL) throw new Error("Set DATABASE_URL before setting up the blog.");
-
-const schema = await readFile(new URL("../data/posts.sql", import.meta.url), "utf8");
+const connectionString = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
+if (!connectionString) throw new Error("Set DATABASE_URL_UNPOOLED or DATABASE_URL before importing blog posts.");
 const snapshot = JSON.parse(await readFile(
   new URL("../data/imported-posts.json", import.meta.url), "utf8"
 ));
 
-const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+const pool = new pg.Pool({ connectionString });
 const connection = await pool.connect();
 try {
   await connection.query("BEGIN");
-  await connection.query(schema);
   let imported = 0;
   for (const post of snapshot) {
     const result = await connection.query(

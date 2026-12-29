@@ -6,6 +6,8 @@ import { coverMaxBytes } from "./cover-upload";
 
 export class CoverUploadError extends Error {}
 
+const coverFolder = "uarp/blog/covers";
+
 function credentials() {
   const cloud_name = process.env.CLOUDINARY_CLOUD_NAME?.trim();
   const api_key = process.env.CLOUDINARY_API_KEY?.trim();
@@ -42,13 +44,14 @@ export async function uploadPostCover(file: File, alt: string | null) {
   if (!config) throw new CoverUploadError("Хмарне сховище обкладинок ще не підключено.");
 
   const image = await prepareCover(file);
-  const publicId = `uarp/blog/covers/${randomUUID()}`;
+  const publicId = `${coverFolder}/${randomUUID()}`;
   cloudinary.config({ ...config, secure: true });
 
   try {
     const result = await new Promise<UploadApiResponse>((resolve, reject) => {
       const stream = cloudinary.uploader.upload_stream({
         public_id: publicId,
+        asset_folder: coverFolder,
         resource_type: "image",
         overwrite: false,
         timeout: 15_000,

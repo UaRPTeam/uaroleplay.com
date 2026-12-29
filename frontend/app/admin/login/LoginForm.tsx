@@ -10,7 +10,11 @@ export default function LoginForm() {
   return (
     <form action={action} noValidate className={styles.loginForm}>
       <label>
-        Пароль редакції
+        Електронна пошта
+        <FormInput type="email" name="email" autoComplete="username" required maxLength={254} />
+      </label>
+      <label>
+        Пароль
         <FormInput type="password" name="password" autoComplete="current-password" required maxLength={512} />
       </label>
       {state.error && <p role="alert">{state.error}</p>}
