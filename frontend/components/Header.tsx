@@ -11,6 +11,7 @@ const navigation = [
   { href: "/about", label: "Що таке ТРІ?" },
   { href: "/catalog", label: "Каталог" },
   { href: "/post", label: "Блог" },
+  { href: "/gm-guide", label: "Путівник майстра" },
 ];
 
 export default function Header() {

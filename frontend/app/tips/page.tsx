@@ -20,7 +20,9 @@ export default async function TipsPage() {
   return (
     <div className="story-page">
       <StoryHero artwork={storyArt.journal} title="Поради"
-        intro="Матеріали для підготовки до текстової рольової гри." />
+        intro="Матеріали для підготовки до текстової рольової гри.">
+        <Link className="story-button" href="/gm-guide">Путівник майстра</Link>
+      </StoryHero>
       <section className="story-frame story-body" aria-labelledby="tips-title">
         <div className="story-illustrated-heading">
           <h2 id="tips-title" className="story-title">Статті з порадами</h2>
