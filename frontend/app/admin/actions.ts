@@ -22,7 +22,7 @@ export async function signIn(_: ActionResult, form: FormData): Promise<ActionRes
     return { error: "Не вдалося увійти. Перевірте адресу й пароль або спробуйте пізніше." };
   }
 
-  redirect("/admin");
+  redirect("/admin/overview");
 }
 
 export async function signOut() {
