@@ -1,6 +1,5 @@
 import { randomUUID } from "node:crypto";
 import { v2 as cloudinary, type UploadApiOptions, type UploadApiResponse } from "cloudinary";
-import sharp from "sharp";
 import type { PostImage } from "./blog-types";
 import { coverMaxBytes } from "./cover-upload";
 
@@ -25,6 +24,7 @@ async function prepareCover(file: File) {
   }
 
   try {
+    const { default: sharp } = await import("sharp");
     const image = sharp(Buffer.from(await file.arrayBuffer()), { limitInputPixels: 24_000_000 });
     const { format, pages } = await image.metadata();
     if (!format || !["jpeg", "png", "webp"].includes(format) || (pages ?? 1) > 1) {
