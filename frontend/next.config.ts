@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: "4mb" },
   },
+  outputFileTracingIncludes: {
+    // Sharp loads libvips from a separate platform package at runtime.
+    "/admin/posts/*": ["./node_modules/@img/sharp-*/**/*"],
+  },
   images: {
     remotePatterns: [{
       protocol: "https",
