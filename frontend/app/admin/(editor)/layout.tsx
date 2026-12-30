@@ -4,7 +4,7 @@ import { FormButton } from "../../../components/forms/controls";
 import { requireAdmin } from "../../../lib/admin-auth";
 import { adminRoleLabels, hasAdminPermission } from "../../../lib/admin-permissions";
 import { AdminNav } from "../AdminNav";
-import { signOut } from "../actions";
+import { signOut } from "../auth-actions";
 import styles from "../admin.module.css";
 
 export default async function EditorLayout({ children }: { children: React.ReactNode }) {

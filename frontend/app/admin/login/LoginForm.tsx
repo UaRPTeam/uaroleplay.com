@@ -2,7 +2,7 @@
 
 import { FormButton, FormInput } from "../../../components/forms/controls";
 import { useActionState } from "react";
-import { signIn } from "../actions";
+import { signIn } from "../auth-actions";
 import styles from "../admin.module.css";
 
 export default function LoginForm() {
