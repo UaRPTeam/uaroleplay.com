@@ -23,8 +23,12 @@ async function prepareCover(file: File) {
     throw new CoverUploadError("Обкладинка завелика. Виберіть файл розміром до 3 МБ.");
   }
 
+  const { default: sharp } = await import("sharp").catch((error: unknown) => {
+    console.error("Could not load the blog cover image processor", error);
+    throw new CoverUploadError("Обробка обкладинок тимчасово недоступна. Спробуйте ще раз пізніше.");
+  });
+
   try {
-    const { default: sharp } = await import("sharp");
     const image = sharp(Buffer.from(await file.arrayBuffer()), { limitInputPixels: 24_000_000 });
     const { format, pages } = await image.metadata();
     if (!format || !["jpeg", "png", "webp"].includes(format) || (pages ?? 1) > 1) {
