@@ -366,6 +366,12 @@
   justify-items: start;
 }
 
+.accountActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+}
+
 .accountForm label:has(input:not([type="checkbox"])) {
   display: grid;
   gap: 0.35rem;

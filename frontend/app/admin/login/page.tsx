@@ -7,14 +7,16 @@ import LoginForm from "./LoginForm";
 import adminStyles from "../admin.module.css";
 import styles from "./login.module.css";
 
-export default async function LoginPage() {
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ accountUpdated?: string }> }) {
   if (await getAdminSession()) redirect("/admin/overview");
+  const { accountUpdated } = await searchParams;
 
   return (
     <div className={styles.entry}>
       <div className={styles.layout}>
         <section aria-labelledby="editorial-login" className={`${adminStyles.login} ${styles.door}`}>
           <h1 id="editorial-login">Вхід до редакції</h1>
+          {accountUpdated === "1" && <p role="status">Обліковий запис оновлено. Увійдіть із збереженими даними.</p>}
           {adminConfigured() ? <LoginForm /> : <p>Вхід редакції ще не налаштовано.</p>}
         </section>
 
