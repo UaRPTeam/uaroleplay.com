@@ -34,6 +34,31 @@
   opacity: 1;
 }
 
+.textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.fallbackControl {
+  position: relative;
+}
+
+.fallbackControl select {
+  width: 100%;
+  padding-inline-end: 2rem;
+}
+
+.fallbackControl svg {
+  position: absolute;
+  inset-inline-end: 0.7rem;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  width: 1rem;
+  height: 1rem;
+  color: var(--purple);
+  pointer-events: none;
+}
+
 .input[readonly] {
   background: color-mix(in srgb, var(--ink) 6%, var(--paper));
 }

@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useActionState, useEffect, useRef, useState } from "react";
-import { FormButton, FormCheckbox, FormFile, FormInput } from "../../components/forms/controls";
+import FormSelect from "../../components/forms/FormSelect";
+import { FormButton, FormCheckbox, FormFile, FormInput, FormTextarea } from "../../components/forms/controls";
 import type { CatalogGroup } from "../../lib/catalog-data";
 import { coverAltMaxLength, coverMimeTypes } from "../../lib/cover-upload";
 import { ageLimits, genres, platforms, recruitmentLabels } from "../catalog/groups";
@@ -10,9 +11,9 @@ import { saveGroup } from "./catalog-actions";
 import styles from "./admin.module.css";
 
 const selects = [
-  { name: "platform", label: "Платформа", options: platforms },
-  { name: "ageLimit", label: "Вік", options: ageLimits },
-  { name: "recruitment", label: "Статус набору", options: recruitmentLabels },
+  { name: "platform", label: "Платформа", options: platforms, defaultValue: "telegram" },
+  { name: "ageLimit", label: "Вік", options: ageLimits, defaultValue: "unknown" },
+  { name: "recruitment", label: "Статус набору", options: recruitmentLabels, defaultValue: "unknown" },
 ] as const;
 
 export function CatalogGroupForm({ id, group, coverUploadsEnabled }: {
@@ -24,9 +25,6 @@ export function CatalogGroupForm({ id, group, coverUploadsEnabled }: {
   const [fields, setFields] = useState({
     name: content?.name ?? "",
     description: content?.description ?? "",
-    platform: content?.platform ?? "telegram",
-    ageLimit: content?.ageLimit ?? "unknown",
-    recruitment: content?.recruitment ?? "unknown",
     communityUrl: content?.communityUrl ?? "",
     source: content?.source ?? "",
     coverAlt: content?.cover?.alt ?? "",
@@ -68,7 +66,7 @@ export function CatalogGroupForm({ id, group, coverUploadsEnabled }: {
         </label>
         <label className={styles.formField}>
           Опис
-          <textarea name="description" value={fields.description} rows={5}
+          <FormTextarea name="description" value={fields.description} rows={5}
             onChange={(event) => change("description", event.target.value)} required maxLength={1200} />
         </label>
         <fieldset className={styles.genreOptions}>
@@ -84,13 +82,9 @@ export function CatalogGroupForm({ id, group, coverUploadsEnabled }: {
           ))}
         </fieldset>
         <div className={styles.catalogSelects}>
-          {selects.map(({ name, label, options }) => (
-            <label key={name} className={styles.formField}>
-              {label}
-              <select name={name} value={fields[name]} onChange={(event) => change(name, event.target.value)}>
-                {Object.entries(options).map(([value, option]) => <option key={value} value={value}>{option}</option>)}
-              </select>
-            </label>
+          {selects.map(({ name, label, options, defaultValue }) => (
+            <FormSelect key={name} name={name} label={label} options={options}
+              initialValue={content?.[name] ?? defaultValue} emptyLabel={null} disabled={pending} />
           ))}
         </div>
         <label className={styles.formField}>
