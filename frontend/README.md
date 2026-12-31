@@ -21,6 +21,8 @@ Generate a superadmin password with `openssl rand -hex 32`. Use HTTPS in product
 
 ## Set up and run
 
+Use Node.js 24 LTS.
+
 From `frontend/`:
 
 ```sh
