@@ -3,13 +3,17 @@ import FormSelect from "../../components/forms/FormSelect";
 import { ArrowDown, ArrowRight, ArrowUpRight, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import EditorialByline from "../../components/EditorialByline";
 import MascotArt from "../../components/MascotArt";
 import StoryHero, { storyArt } from "../../components/StoryHero";
 import StoryReveal from "../../components/StoryReveal";
 import { telegramChannel } from "../../community";
 import { ageLimits, genres, platforms, recruitmentLabels, searchGroups, type Group } from "./groups";
 import styles from "./catalog.module.css";
+import { listPublicGroups } from "../../lib/catalog-data";
 import { publicPageMetadata } from "../../lib/site-metadata";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = publicPageMetadata({
   path: "/catalog",
@@ -47,14 +51,17 @@ function GroupCard({ group }: { group: Group }) {
           <div><dt>Вік</dt><dd>{ageLimits[group.ageLimit]}</dd></div>
         </dl>
         <p className={styles.recruitment}>{recruitmentLabels[group.recruitment]}</p>
+        {group.credit && <p className={styles.attribution}><EditorialByline credit={group.credit} /></p>}
         <div className={styles.actions}>
           <a href={group.communityUrl} className={styles.primary}>
             Спільнота в {platforms[group.platform]} <ArrowUpRight aria-hidden="true" />
             <span className="sr-only">, {group.name}</span>
           </a>
-          <Link href={group.source} className={styles.textLink}>
-            Про гру <ArrowRight aria-hidden="true" /><span className="sr-only">, {group.name}</span>
-          </Link>
+          {group.source && (
+            <Link href={group.source} className={styles.textLink}>
+              Про гру <ArrowRight aria-hidden="true" /><span className="sr-only">, {group.name}</span>
+            </Link>
+          )}
         </div>
       </div>
     </article>
@@ -64,7 +71,8 @@ function GroupCard({ group }: { group: Group }) {
 export default async function CatalogPage({ searchParams }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
-  const { q, genre, platform, age, matches, filtered } = searchGroups(await searchParams);
+  const [groups, params] = await Promise.all([listPublicGroups(), searchParams]);
+  const { q, genre, platform, age, matches, filtered } = searchGroups(groups, params);
   const quantity = groupLabels[plurals.select(matches.length) as keyof typeof groupLabels];
 
   return (

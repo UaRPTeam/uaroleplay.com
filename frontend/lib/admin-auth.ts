@@ -10,7 +10,7 @@ const cookieName = "uarp_admin";
 const maxAge = 24 * 60 * 60;
 const tokenPattern = /^[\w-]{43}$/;
 
-type Admin = { id: string; email: string; role: AdminRole };
+type Admin = { id: string; email: string; role: AdminRole; display_name: string | null };
 type LoginAccount = { id: string; password_hash: string; active: boolean };
 
 export function adminConfigured() {
@@ -87,14 +87,14 @@ export const getAdminSession = cache(async () => {
   const token = (await cookies()).get(cookieName)?.value;
   if (!token || !tokenPattern.test(token)) return null;
   const { rows } = await getPool().query<Admin>(
-    `SELECT a.id, a.email, a.role FROM admin_sessions s JOIN admin_accounts a ON a.id = s.account_id
+    `SELECT a.id, a.email, a.role, a.display_name FROM admin_sessions s JOIN admin_accounts a ON a.id = s.account_id
      WHERE s.token_hash = $1 AND s.expires_at > now() AND a.active`,
     [digest(token)],
   );
   return rows[0] ?? null;
 });
 
-export async function requireAdmin(permission: AdminPermission = "managePosts") {
+export async function requireAdmin(permission: AdminPermission) {
   const admin = await getAdminSession();
   if (!admin) redirect("/admin/login");
   if (!hasAdminPermission(admin.role, permission)) redirect("/admin/forbidden");

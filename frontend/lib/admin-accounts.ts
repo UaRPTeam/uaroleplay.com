@@ -4,12 +4,13 @@ import type { AdminRole } from "./admin-permissions";
 export type AdminAccount = {
   id: string;
   email: string;
+  display_name: string | null;
   role: AdminRole;
   active: boolean;
   last_login_at: Date | null;
 };
 
-const fields = "id, email, role, active, last_login_at";
+const fields = "id, email, display_name, role, active, last_login_at";
 
 export async function listAdminAccounts() {
   const { rows } = await getPool().query<AdminAccount>(
@@ -25,25 +26,52 @@ export async function findAdminAccount(id: string) {
   return rows[0] ?? null;
 }
 
-export async function createEditor(email: string, passwordHash: string, active: boolean) {
-  await getPool().query(
-    "INSERT INTO admin_accounts (email, password_hash, role, active) VALUES ($1, $2, 'editor', $3)",
-    [email, passwordHash, active],
-  );
-}
+export async function writeAdminAccount(actorId: string, id: string | null, {
+  email, displayName, role, active, passwordHash,
+}: {
+  email: string;
+  displayName: string | null;
+  role: AdminRole;
+  active: boolean;
+  passwordHash: string | null;
+}) {
+  if (id === actorId || (id === null && passwordHash === null)) return false;
 
-export async function updateEditor(id: string, email: string, passwordHash: string | null, active: boolean) {
-  const { rows } = await getPool().query<{ updated: boolean }>(
-    `WITH changed AS (
-       UPDATE admin_accounts
-       SET email = $2, password_hash = coalesce($3, password_hash), active = $4
-       WHERE id = $1 AND role = 'editor'
-       RETURNING id
-     ), revoked AS (
-       DELETE FROM admin_sessions USING changed WHERE account_id = changed.id
-     )
-     SELECT EXISTS(SELECT 1 FROM changed) AS updated`,
-    [id, email, passwordHash, active],
-  );
-  return rows[0].updated;
+  const client = await getPool().connect();
+  try {
+    await client.query("BEGIN");
+    // Keep the acting superadmin active until the write commits, including concurrent edits of two superadmins.
+    const { rows } = await client.query<Pick<AdminAccount, "id" | "role" | "active">>(
+      "SELECT id, role, active FROM admin_accounts WHERE id = ANY($1::uuid[]) ORDER BY id FOR UPDATE",
+      [id ? [actorId, id] : [actorId]],
+    );
+    const actor = rows.find((row) => row.id === actorId);
+    if (!actor?.active || actor.role !== "superadmin" || (id && !rows.some((row) => row.id === id))) {
+      await client.query("ROLLBACK");
+      return false;
+    }
+
+    if (id) {
+      await client.query(
+        `UPDATE admin_accounts
+         SET email = $2, display_name = $3, role = $4, active = $5, password_hash = coalesce($6, password_hash)
+         WHERE id = $1`,
+        [id, email, displayName, role, active, passwordHash],
+      );
+      await client.query("DELETE FROM admin_sessions WHERE account_id = $1", [id]);
+    } else {
+      await client.query(
+        "INSERT INTO admin_accounts (email, display_name, role, active, password_hash) VALUES ($1, $2, $3, $4, $5)",
+        [email, displayName, role, active, passwordHash],
+      );
+    }
+
+    await client.query("COMMIT");
+    return true;
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
 }

@@ -1,8 +1,9 @@
 import { LogOut } from "lucide-react";
 import Link from "next/link";
 import { FormButton } from "../../../components/forms/controls";
+import EditorialPortrait from "../../../components/EditorialPortrait";
 import { requireAdmin } from "../../../lib/admin-auth";
-import { adminRoleLabels, hasAdminPermission } from "../../../lib/admin-permissions";
+import { editorialRoles } from "../../../lib/editorial-roles";
 import { AdminNav } from "../AdminNav";
 import { signOut } from "../auth-actions";
 import styles from "../admin.module.css";
@@ -13,11 +14,14 @@ export default async function EditorLayout({ children }: { children: React.React
   return (
     <div className={styles.admin}>
       <aside className={styles.sidebar}>
-        <Link href="/" className={styles.brand}>UaRP <span>Редакція блогу</span></Link>
-        <AdminNav canManageAccounts={hasAdminPermission(admin.role, "manageAccounts")} />
+        <Link href="/" className={styles.brand}>UaRP <span>Редакція сайту</span></Link>
+        <AdminNav role={admin.role} />
         <div className={styles.signedIn}>
-          <p>{admin.email}</p>
-          <p>{adminRoleLabels[admin.role]}</p>
+          <EditorialPortrait role={admin.role} size={144} className={styles.sidebarPortrait} />
+          <div className={styles.signedInIdentity}>
+            <p>{admin.display_name || admin.email}</p>
+            <p>{editorialRoles[admin.role].title}</p>
+          </div>
           <form action={signOut}>
             <FormButton type="submit"><LogOut aria-hidden="true" /> Вийти</FormButton>
           </form>

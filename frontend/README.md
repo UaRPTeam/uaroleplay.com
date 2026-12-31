@@ -36,10 +36,18 @@ npm run dev
 
 Update `db/schema.ts` for schema changes. Run `npm run db:generate -- --name=<change>` to generate a migration, review the files in `drizzle/`, then apply them with `npm run db:migrate`. The initial migration also enrolls databases that already have the original `blog_posts` table.
 
-Open `/admin` and sign in with an email and password. Superadmins manage editor accounts, and both roles manage articles. Superadmins are provisioned through `npm run admin:account`. Use `npm run admin:account -- --reset` to reset an existing superadmin password and revoke its sessions. The account dashboard can create, disable, or reset an editor. Account edits revoke that editor’s existing sessions.
+Open `/admin` and sign in with an email and password. Superadmins manage accounts, roles, articles, and the catalog. Admins manage articles and the catalog. Moderators manage the catalog. Bloggers create and edit their own drafts for an admin to publish. The roles migration upgrades existing editors to admins with the same editorial access.
+
+Bootstrap a superadmin with `npm run admin:account`. Superadmins can create, edit, disable, and reset other accounts in the dashboard. Account edits revoke the affected account’s sessions. Use `npm run admin:account -- --reset` for superadmin recovery.
+
+New entries show the creator’s role portrait and optional public name once published. Later edits and publications preserve the original credit. Imported entries keep their existing attribution.
 
 Save edits as drafts, then publish the saved draft from the publication panel. Readers see the last published copy until you publish the new draft. Removing a publication keeps an editable draft and its address. Existing cover images and author avatars are included in the import under `public/images/posts/`.
 
 To add or replace a cover, select a JPG, PNG or WebP of up to 3 MB in the editor, add an alternative description, and save the draft. The server verifies and optimizes the image before uploading it to `uarp/blog/covers` in Cloudinary. Publish the draft to show the new cover on the blog. If the Cloudinary variables are missing, the editor still saves articles and can use existing covers.
 
 With no `DATABASE_URL`, the public blog serves the three imported articles in read-only mode and the editor stays disabled. Initialize PostgreSQL with `npm run blog:setup` before setting `DATABASE_URL` on the host. Once configured, PostgreSQL provides the live content.
+
+## Manage the catalog
+
+Run `npm run db:migrate` on existing databases to create the catalog and import the existing Veloriya card. Superadmins, admins, and moderators can add or edit groups at `/admin/catalog`. A new group appears on `/catalog` once **Показувати в каталозі** is selected and the group is saved. Clear the checkbox and save to hide it. The same Cloudinary credentials enable optional cover uploads for groups.

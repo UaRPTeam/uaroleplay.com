@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { coverUploadConfigured } from "../../../../../lib/cloudinary";
 import { requireAdmin } from "../../../../../lib/admin-auth";
+import { hasAdminPermission } from "../../../../../lib/admin-permissions";
 import { findAdminPost } from "../../../../../lib/blog-data";
 import { postTitle } from "../../../../post/posts";
 import { changePost } from "../../../actions";
@@ -15,10 +16,11 @@ export default async function EditArticle({ params, searchParams }: {
   params: Promise<{ id: string }>;
   searchParams: Promise<{ saved?: string }>;
 }) {
-  await requireAdmin();
+  const admin = await requireAdmin("writePosts");
   const { id } = await params;
   const { saved } = await searchParams;
-  const post = await findAdminPost(id);
+  const canPublish = hasAdminPermission(admin.role, "publishPosts");
+  const post = await findAdminPost(id, canPublish ? null : admin.id);
   const content = post?.draft ?? post?.published;
   if (!post || !content) notFound();
 
@@ -30,7 +32,7 @@ export default async function EditArticle({ params, searchParams }: {
         <p role="status" className={styles.success}>{messages[saved as keyof typeof messages]}</p>
       )}
       <PostForm coverUploadsEnabled={coverUploadConfigured()} key={post.version} action={changePost.bind(null, id, post.version)}
-        state={publicationState(post)} content={content} slug={post.slug} />
+        state={publicationState(post)} content={content} slug={post.slug} canPublish={canPublish} />
     </section>
   );
 }
