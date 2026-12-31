@@ -40,10 +40,15 @@ export default async function AdminAccounts({ searchParams }: { searchParams: Pr
       </header>
       {saved === "1" && <p role="status">Обліковий запис збережено.</p>}
       <DataTable caption="Облікові записи редакції" columns={[...columns, {
-        id: "password", label: "Пароль",
-        render: (row: AdminAccount) => row.id !== admin.id
-          ? <Link className={styles.textLink} href={`/admin/accounts/${row.id}#account-password`}>Скинути пароль</Link>
-          : "—",
+        id: "actions", label: "Дії",
+        render: (row: AdminAccount) => (
+          <div className={styles.accountActions}>
+            <Link className={styles.textLink} href={`/admin/accounts/${row.id}`}>Редагувати</Link>
+            {row.id !== admin.id && (
+              <Link className={styles.textLink} href={`/admin/accounts/${row.id}#account-password`}>Скинути пароль</Link>
+            )}
+          </div>
+        ),
       }]} rows={rows} emptyText="Облікових записів ще немає." />
     </section>
   );

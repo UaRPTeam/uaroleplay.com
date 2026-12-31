@@ -17,11 +17,9 @@ export default async function EditAccount({ params }: { params: Promise<{ id: st
   return (
     <section className={styles.workspace}>
       <Link className={styles.textLink} href="/admin/accounts">До облікових записів</Link>
-      <h1>Обліковий запис</h1>
+      <h1>Редагування облікового запису</h1>
       <p>{account.email} · {editorialRoles[account.role].title}</p>
-      {account.id === admin.id
-        ? <p>Власний обліковий запис можна відновити на сервері.</p>
-        : <AccountForm account={account} />}
+      <AccountForm account={account} ownAccount={account.id === admin.id} />
     </section>
   );
 }
