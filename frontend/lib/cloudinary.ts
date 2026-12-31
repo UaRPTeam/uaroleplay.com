@@ -5,8 +5,6 @@ import { coverMaxBytes } from "./cover-upload";
 
 export class CoverUploadError extends Error {}
 
-const coverFolder = "uarp/blog/covers";
-
 function credentials() {
   const cloud_name = process.env.CLOUDINARY_CLOUD_NAME?.trim();
   const api_key = process.env.CLOUDINARY_API_KEY?.trim();
@@ -24,7 +22,7 @@ async function prepareCover(file: File) {
   }
 
   const { default: sharp } = await import("sharp").catch((error: unknown) => {
-    console.error("Could not load the blog cover image processor", error);
+    console.error("Could not load the cover image processor", error);
     throw new CoverUploadError("Обробка обкладинок тимчасово недоступна. Спробуйте ще раз пізніше.");
   });
 
@@ -43,11 +41,12 @@ async function prepareCover(file: File) {
   }
 }
 
-export async function uploadPostCover(file: File, alt: string | null) {
+export async function uploadCover(file: File, alt: string | null, section: "blog" | "catalog") {
   const config = credentials();
   if (!config) throw new CoverUploadError("Хмарне сховище обкладинок ще не підключено.");
 
   const image = await prepareCover(file);
+  const coverFolder = `uarp/${section}/covers`;
   const publicId = `${coverFolder}/${randomUUID()}`;
   cloudinary.config({ ...config, secure: true });
 
@@ -95,6 +94,6 @@ export async function discardUploadedCover(publicId: string) {
     const options = { resource_type: "image", timeout: 5_000 } satisfies UploadApiOptions;
     await cloudinary.uploader.destroy(publicId, options);
   } catch {
-    console.warn("Could not remove an unused blog cover from Cloudinary.", publicId);
+    console.warn("Could not remove an unused cover from Cloudinary.", publicId);
   }
 }

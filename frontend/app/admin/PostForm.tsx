@@ -11,12 +11,13 @@ import RichTextEditor from "./RichTextEditor";
 import styles from "./admin.module.css";
 
 export default function PostForm({
-  content, slug, state, action, coverUploadsEnabled,
+  content, slug, state, action, coverUploadsEnabled, canPublish,
 }: {
   content: BlogContent;
   slug?: string;
   state: PublicationState;
   coverUploadsEnabled: boolean;
+  canPublish: boolean;
   action: (previous: ActionResult, data: FormData) => Promise<ActionResult>;
 }) {
   const initial = {
@@ -147,7 +148,7 @@ export default function PostForm({
         <input name="body" type="hidden" value={body} />
         <RichTextEditor body={content.body} onChange={(value) => setBody(JSON.stringify(value))} />
       </fieldset>
-      <PublicationPanel state={state} dirty={dirty} pending={pending} />
+      <PublicationPanel state={state} dirty={dirty} pending={pending} canPublish={canPublish} />
     </form>
   );
 }

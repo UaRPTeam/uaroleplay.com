@@ -1,4 +1,5 @@
 import type { PostImage } from "../../lib/blog-types";
+import type { EditorialCredit } from "../../lib/editorial-roles";
 
 export const genres = {
   fantasy: "Фентезі",
@@ -26,26 +27,28 @@ type Genre = keyof typeof genres;
 type Platform = keyof typeof platforms;
 type AgeLimit = keyof typeof ageLimits;
 
-export type Group = {
-  id: string;
+export type GroupDetails = {
+  credit?: EditorialCredit;
   name: string;
   description: string;
   genres: Genre[];
   platform: Platform;
   ageLimit: AgeLimit;
   recruitment: "open" | "closed" | "unknown";
-  cover?: PostImage;
-  source: string;
+  cover: PostImage | null;
+  source: string | null;
   communityUrl: string;
 };
 
-export const recruitmentLabels: Record<Group["recruitment"], string> = {
+export type Group = GroupDetails & { id: string };
+
+export const recruitmentLabels: Record<GroupDetails["recruitment"], string> = {
   open: "Набір відкрито",
   closed: "Набір закрито",
   unknown: "Статус набору уточнюйте в спільноті",
 };
 
-export const groups: Group[] = [
+export const fallbackGroups: Group[] = [
   {
     id: "veloriya",
     name: "Велорія",
@@ -74,7 +77,7 @@ function searchText(value: string) {
   return value.normalize("NFC").toLocaleLowerCase("uk-UA").replace(/[’ʼ`]/gu, "'");
 }
 
-export function searchGroups(params: SearchParams) {
+export function searchGroups(groups: Group[], params: SearchParams) {
   const q = typeof params.q === "string" ? params.q.trim().slice(0, 100) : "";
   const genre = option(params.genre, genres);
   const platform = option(params.platform, platforms);

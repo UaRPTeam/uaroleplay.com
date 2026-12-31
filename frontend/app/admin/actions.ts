@@ -4,11 +4,12 @@ import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "../../lib/admin-auth";
+import { hasAdminPermission } from "../../lib/admin-permissions";
 import { createDraft, findAdminPost, publishDraft, saveDraft, unpublishPost } from "../../lib/blog-data";
 import { emptyContent } from "../../lib/blog-types";
 import { parseBody } from "./validate-body";
 import { coverAltMaxLength } from "../../lib/cover-upload";
-import { CoverUploadError, discardUploadedCover, uploadPostCover } from "../../lib/cloudinary";
+import { CoverUploadError, discardUploadedCover, uploadCover } from "../../lib/cloudinary";
 
 export type ActionResult = { error: string };
 
@@ -28,14 +29,18 @@ export async function changePost(
   _: ActionResult,
   form: FormData,
 ): Promise<ActionResult> {
-  await requireAdmin();
+  const admin = await requireAdmin("writePosts");
 
   const operation = field(form, "operation");
   if (!["save", "publish", "unpublish"].includes(operation) || (!id && operation !== "save")) {
     return { error: "Невідома дія." };
   }
 
-  const record = id ? await findAdminPost(id) : null;
+  const canPublish = hasAdminPermission(admin.role, "publishPosts");
+  if (operation !== "save" && !canPublish) return { error: "Публікацією керують адміни." };
+
+  const creatorId = canPublish ? null : admin.id;
+  const record = id ? await findAdminPost(id, creatorId) : null;
   const conflict = { error: "Стаття змінилася. Оновіть сторінку й повторіть дію." };
   if (id && (!record || record.version !== version)) return conflict;
 
@@ -75,10 +80,10 @@ export async function changePost(
     }
 
     const file = form.get("coverFile");
-    let uploadedCover: Awaited<ReturnType<typeof uploadPostCover>> | undefined;
+    let uploadedCover: Awaited<ReturnType<typeof uploadCover>> | undefined;
     if (file && typeof file !== "string" && file.size > 0) {
       try {
-        uploadedCover = await uploadPostCover(file, alt);
+        uploadedCover = await uploadCover(file, alt, "blog");
       } catch (error) {
         if (error instanceof CoverUploadError) return { error: error.message };
         throw error;
@@ -89,6 +94,7 @@ export async function changePost(
     const cover = uploadedCover?.cover ?? (form.get("removeCover") === "yes" ? null : existingCover);
     const content = {
       ...previous,
+      credit: record ? previous.credit : { role: admin.role, name: admin.display_name },
       title: title || null,
       author: author || null,
       authorImage: author === (previous.author ?? "") ? previous.authorImage : null,
@@ -98,14 +104,14 @@ export async function changePost(
     };
 
     if (record) {
-      if (!await saveDraft(record, content)) {
+      if (!await saveDraft(record, content, creatorId)) {
         if (uploadedCover) await discardUploadedCover(uploadedCover.publicId);
         return conflict;
       }
     } else {
       const newId = randomUUID();
       try {
-        await createDraft(newId, slug, content);
+        await createDraft(newId, slug, content, admin.id);
       } catch (error) {
         if (typeof error === "object" && error && "code" in error && error.code === "23505") {
           if (uploadedCover) await discardUploadedCover(uploadedCover.publicId);
