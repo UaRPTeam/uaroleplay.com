@@ -363,7 +363,10 @@
 
 .accountForm {
   width: min(100%, 34rem);
-  justify-items: start;
+}
+
+.accountForm > button {
+  justify-self: start;
 }
 
 .accountActions {
@@ -383,18 +386,8 @@
   min-width: 0;
 }
 
-.formField :is(textarea, select) {
-  min-height: 44px;
+.formField textarea {
   margin-top: 0.3rem;
-  padding: 0.55rem 0.7rem;
-  border: 1px solid var(--line);
-  border-radius: 0.45rem;
-  background: var(--paper);
-  font-weight: 500;
-}
-
-.accountForm .formField {
-  width: 100%;
 }
 
 .catalogSelects {

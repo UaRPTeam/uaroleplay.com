@@ -17,6 +17,10 @@ export function FormInput({ className, ...props }: ComponentProps<"input">) {
   return <input {...props} className={[styles.input, className].filter(Boolean).join(" ")} />;
 }
 
+export function FormTextarea({ className, ...props }: ComponentProps<"textarea">) {
+  return <textarea {...props} className={[styles.input, styles.textarea, className].filter(Boolean).join(" ")} />;
+}
+
 export function FormCheckbox({ children, ...props }: Omit<ComponentProps<"input">, "type"> & {
   children: ReactNode;
 }) {
