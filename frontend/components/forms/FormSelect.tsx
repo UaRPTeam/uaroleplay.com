@@ -5,34 +5,36 @@ import { Check, ChevronDown } from "lucide-react";
 import { useId, useState, useSyncExternalStore } from "react";
 import styles from "./controls.module.css";
 
-const allItems = "all";
+const emptyValue = "__empty__";
 const subscribe = () => () => {};
 
-export default function FormSelect({ name, label, initialValue, options }: {
+export default function FormSelect({ name, label, initialValue, options, emptyLabel = "Усі варіанти", disabled = false }: {
   name: string;
   label: string;
   initialValue: string;
   options: Record<string, string>;
+  emptyLabel?: string | null;
+  disabled?: boolean;
 }) {
   const id = useId();
-  const [value, setValue] = useState(initialValue || allItems);
+  const [value, setValue] = useState(initialValue || emptyValue);
   const hydrated = useSyncExternalStore(subscribe, () => true, () => false);
-  const optionsWithDefault: Record<string, string> = { [allItems]: "Усі варіанти", ...options };
+  const items = emptyLabel === null ? options : { [emptyValue]: emptyLabel, ...options };
 
   return (
     <div className={styles.field}>
       <div className={styles.enhancedSelect}>
         <label htmlFor={id}>{label}</label>
-        <input type="hidden" name={name} value={value === allItems ? "" : value} disabled={!hydrated} />
-        <Select.Root value={value} onValueChange={setValue}>
+        <input type="hidden" name={name} value={value === emptyValue ? "" : value} disabled={!hydrated || disabled} />
+        <Select.Root value={value} onValueChange={setValue} disabled={disabled}>
           <Select.Trigger id={id} className={styles.selectTrigger}>
-            <Select.Value>{optionsWithDefault[value]}</Select.Value>
+            <Select.Value>{items[value]}</Select.Value>
             <Select.Icon asChild><ChevronDown aria-hidden="true" /></Select.Icon>
           </Select.Trigger>
           <Select.Portal>
             <Select.Content position="popper" sideOffset={6} align="start" className={styles.selectMenu}>
               <Select.Viewport>
-                {Object.entries(optionsWithDefault).map(([key, text]) => (
+                {Object.entries(items).map(([key, text]) => (
                   <Select.Item key={key} value={key} textValue={text} className={styles.selectItem}>
                     <Select.ItemText>{text}</Select.ItemText>
                     <Select.ItemIndicator asChild><Check aria-hidden="true" /></Select.ItemIndicator>
@@ -46,10 +48,13 @@ export default function FormSelect({ name, label, initialValue, options }: {
       <noscript>
         <label className={styles.fallbackSelect}>
           {label}
-          <select name={name} defaultValue={initialValue} className={styles.input}>
-            <option value="">Усі варіанти</option>
-            {Object.entries(options).map(([key, text]) => <option key={key} value={key}>{text}</option>)}
-          </select>
+          <span className={styles.fallbackControl}>
+            <select name={name} defaultValue={initialValue} className={styles.input} disabled={disabled}>
+              {emptyLabel !== null && <option value="">{emptyLabel}</option>}
+              {Object.entries(options).map(([key, text]) => <option key={key} value={key}>{text}</option>)}
+            </select>
+            <ChevronDown aria-hidden="true" />
+          </span>
         </label>
       </noscript>
     </div>

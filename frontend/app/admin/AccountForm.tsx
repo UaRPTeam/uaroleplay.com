@@ -1,11 +1,14 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import FormSelect from "../../components/forms/FormSelect";
 import { FormButton, FormCheckbox, FormInput } from "../../components/forms/controls";
 import { adminRoles, type AdminRole } from "../../lib/admin-permissions";
 import { editorialRoles } from "../../lib/editorial-roles";
 import { saveAccount } from "./account-actions";
 import styles from "./admin.module.css";
+
+const roleOptions = Object.fromEntries(adminRoles.map((role) => [role, editorialRoles[role].title]));
 
 export function AccountForm({ account, ownAccount = false }: {
   account?: { id: string; email: string; display_name: string | null; role: AdminRole; active: boolean };
@@ -14,7 +17,6 @@ export function AccountForm({ account, ownAccount = false }: {
   const [state, action, pending] = useActionState(saveAccount.bind(null, account?.id ?? null), { error: "" });
   const [email, setEmail] = useState(account?.email ?? "");
   const [displayName, setDisplayName] = useState(account?.display_name ?? "");
-  const [role, setRole] = useState<string>(account?.role ?? "blogger");
   const [active, setActive] = useState(account?.active ?? true);
   return (
     <form action={action} className={`${styles.panel} ${styles.accountForm}`}>
@@ -29,12 +31,8 @@ export function AccountForm({ account, ownAccount = false }: {
           onChange={(event) => setDisplayName(event.target.value)} aria-describedby="account-display-note" />
       </label>
       <p id="account-display-note" className={styles.hint}>Необов’язкове. З’являється біля ролі в нових матеріалах.</p>
-      <label className={styles.formField}>
-        Роль
-        <select name="role" value={role} disabled={ownAccount} onChange={(event) => setRole(event.target.value)}>
-          {adminRoles.map((option) => <option value={option} key={option}>{editorialRoles[option].title}</option>)}
-        </select>
-      </label>
+      <FormSelect name="role" label="Роль" initialValue={account?.role ?? "blogger"}
+        options={roleOptions} emptyLabel={null} disabled={ownAccount || pending} />
       <label>
         {account ? "Новий пароль" : "Пароль"}
         <FormInput id="account-password" name="password" type="password" autoComplete="new-password" minLength={14} maxLength={512}
