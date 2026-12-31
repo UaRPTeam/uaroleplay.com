@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, BookOpen } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, BookOpen } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import StoryHero from "../../components/StoryHero";
@@ -29,8 +29,16 @@ export default function GameMasterGuide() {
         <nav id="guide-contents" aria-labelledby="guide-contents-title" className={styles.contents}>
           <h2 id="guide-contents-title" className="story-title">Зміст</h2>
           <ol>
-            {chapters.map(({ id, shortTitle }) => (
-              <li key={id}><a href={`#${id}`}>{shortTitle}</a></li>
+            {chapters.map(({ id, shortTitle }, index) => (
+              <li key={id}>
+                <a href={`#${id}`}>
+                  <span className={styles.contentsNumber} aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span>{shortTitle}</span>
+                  <ArrowRight className={styles.contentsArrow} aria-hidden="true" />
+                </a>
+              </li>
             ))}
           </ol>
         </nav>
