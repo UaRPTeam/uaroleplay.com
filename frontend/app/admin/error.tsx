@@ -1,16 +1,15 @@
 "use client";
 
-import Link from "next/link";
-import { FormButton } from "../../components/forms/controls";
-import styles from "./admin.module.css";
+import { RotateCw } from "lucide-react";
+import StatusScreen from "../../components/StatusScreen";
+import styles from "../../components/StatusScreen.module.css";
 
-export default function AdminError({ reset }: { reset: () => void }) {
+export default function AdminError({ retry }: { retry: () => void }) {
   return (
-    <section className={styles.login} role="alert">
-      <h1>Не вдалося відкрити редакцію</h1>
-      <p>Спробуйте ще раз або поверніться до сторінки входу.</p>
-      <FormButton type="button" tone="primary" onClick={reset}>Спробувати ще раз</FormButton>
-      <Link className={styles.textLink} href="/admin/login">До сторінки входу</Link>
-    </section>
+    <StatusScreen kind="editorial" action={
+      <button type="button" className={styles.primary} onClick={retry}>
+        <RotateCw aria-hidden="true" /> Спробувати ще раз
+      </button>
+    } />
   );
 }

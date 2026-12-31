@@ -1,5 +1,6 @@
 import { getPool } from "./db";
 import type { AdminRole } from "./admin-permissions";
+import { verifyAdminPassword } from "./admin-password.mjs";
 
 export type AdminAccount = {
   id: string;
@@ -27,15 +28,18 @@ export async function findAdminAccount(id: string) {
 }
 
 export async function writeAdminAccount(actorId: string, id: string | null, {
-  email, displayName, role, active, passwordHash,
+  email, displayName, role, active, passwordHash, currentPassword,
 }: {
   email: string;
   displayName: string | null;
   role: AdminRole;
   active: boolean;
   passwordHash: string | null;
+  currentPassword?: string;
 }) {
-  if (id === actorId || (id === null && passwordHash === null)) return false;
+  const ownAccount = id === actorId;
+  if ((ownAccount && (!currentPassword || role !== "superadmin" || !active)) ||
+      (id === null && passwordHash === null)) return false;
 
   const client = await getPool().connect();
   try {
@@ -49,6 +53,16 @@ export async function writeAdminAccount(actorId: string, id: string | null, {
     if (!actor?.active || actor.role !== "superadmin" || (id && !rows.some((row) => row.id === id))) {
       await client.query("ROLLBACK");
       return false;
+    }
+
+    if (ownAccount && currentPassword) {
+      const { rows: [account] } = await client.query<{ password_hash: string }>(
+        "SELECT password_hash FROM admin_accounts WHERE id = $1", [actorId],
+      );
+      if (!await verifyAdminPassword(currentPassword, account?.password_hash)) {
+        await client.query("ROLLBACK");
+        return false;
+      }
     }
 
     if (id) {

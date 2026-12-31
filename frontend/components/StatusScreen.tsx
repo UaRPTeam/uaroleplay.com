@@ -10,12 +10,21 @@ const screens = {
     title: "Загубилися на мапі",
     description: "За цією адресою немає сторінки. Повернися на головну або знайди нову рольову в каталозі.",
     image: "/images/mascots/lost-cartographer.webp",
+    back: { href: "/", label: "На головну" },
   },
   failure: {
     code: "500",
     title: "Щось пішло не так",
     description: "Під час завантаження цієї сторінки сталася помилка. Спробуй ще раз або повернися на головну.",
     image: "/images/mascots/lantern-keeper.webp",
+    back: { href: "/", label: "На головну" },
+  },
+  editorial: {
+    code: "Редакція UaRP",
+    title: "Не вдалося відкрити редакцію",
+    description: "Палітурник розплутує нитки. Спробуйте завантажити сторінку ще раз або поверніться до входу.",
+    image: "/images/mascots/editorial-bookbinder.webp",
+    back: { href: "/admin/login", label: "До сторінки входу" },
   },
 };
 
@@ -38,8 +47,8 @@ export default function StatusScreen({ kind, action }: {
                 <Compass aria-hidden="true" /> До каталогу
               </Link>
             )}
-            <Link className={styles.secondary} href="/">
-              <ArrowLeft aria-hidden="true" /> На головну
+            <Link className={styles.secondary} href={screen.back.href}>
+              <ArrowLeft aria-hidden="true" /> {screen.back.label}
             </Link>
           </div>
         </div>

@@ -31,6 +31,12 @@
   --status-halo: #624367;
 }
 
+.screen[data-kind="editorial"] {
+  --status-bg: #152a25;
+  --status-halo: #576d52;
+  min-block-size: 100svh;
+}
+
 .inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
