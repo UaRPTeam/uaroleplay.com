@@ -1,4 +1,5 @@
 import type { PortableTextBlock } from "@portabletext/react";
+import type { EditorialCredit } from "./editorial-roles";
 
 export type PostImage = {
   url: string | null;
@@ -20,6 +21,7 @@ export type BlogTextBlock = Omit<PortableTextBlock, "_type" | "children"> & {
 };
 
 export type BlogContent = {
+  credit?: EditorialCredit;
   title: string | null;
   publishedAt: string | null;
   author: string | null;

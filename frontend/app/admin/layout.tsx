@@ -4,7 +4,7 @@ import styles from "./admin.module.css";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Редакція блогу | UaRP",
+  title: "Редакція сайту | UaRP",
   robots: { index: false, follow: false },
 };
 

@@ -23,6 +23,10 @@
   overflow-wrap: anywhere;
 }
 
+.attribution {
+  color: var(--muted);
+}
+
 .filters {
   display: grid;
   grid-template-columns: minmax(12rem, 1.45fr) repeat(3, minmax(0, 1fr)) auto;

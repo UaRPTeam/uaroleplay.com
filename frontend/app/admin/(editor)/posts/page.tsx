@@ -2,6 +2,7 @@ import FormSelect from "../../../../components/forms/FormSelect";
 import { FormButton, FormInput } from "../../../../components/forms/controls";
 import Link from "next/link";
 import { requireAdmin } from "../../../../lib/admin-auth";
+import { hasAdminPermission } from "../../../../lib/admin-permissions";
 import { listAdminPosts, type BlogRecord } from "../../../../lib/blog-data";
 import { formatDate, postTitle } from "../../../post/posts";
 import { DataTable } from "../../DataTable";
@@ -46,16 +47,17 @@ const columns = [
 export default async function AdminPosts({ searchParams }: {
   searchParams: Promise<{ q?: string | string[]; status?: string }>;
 }) {
-  await requireAdmin();
+  const admin = await requireAdmin("writePosts");
   const { q, status: selectedStatus } = await searchParams;
   const query = typeof q === "string" ? q.trim().slice(0, 180) : "";
   const status = selectedStatus === "draft" || selectedStatus === "published" || selectedStatus === "changed" ? selectedStatus : "";
-  const rows = await listAdminPosts(query, status);
+  const canPublish = hasAdminPermission(admin.role, "publishPosts");
+  const rows = await listAdminPosts(query, status, canPublish ? null : admin.id);
 
   return (
     <section className={styles.workspace}>
       <header className={styles.pageHeader}>
-        <h1>Статті блогу</h1>
+        <h1>{canPublish ? "Статті блогу" : "Мої статті"}</h1>
         <Link className={styles.primary} href="/admin/posts/new">Нова стаття</Link>
       </header>
       <form className={styles.search} role="search">

@@ -1,15 +1,14 @@
-export type AdminRole = "superadmin" | "editor";
-export type AdminPermission = "viewOverview" | "managePosts" | "manageAccounts";
+export const adminRoles = ["superadmin", "admin", "moderator", "blogger"] as const;
+
+export type AdminRole = typeof adminRoles[number];
+export type AdminPermission = "viewOverview" | "writePosts" | "publishPosts" | "manageCatalog" | "manageAccounts";
 
 const permissions: Record<AdminPermission, readonly AdminRole[]> = {
-  viewOverview: ["superadmin", "editor"],
-  managePosts: ["superadmin", "editor"],
+  viewOverview: adminRoles,
+  writePosts: ["superadmin", "admin", "blogger"],
+  publishPosts: ["superadmin", "admin"],
+  manageCatalog: ["superadmin", "admin", "moderator"],
   manageAccounts: ["superadmin"],
-};
-
-export const adminRoleLabels: Record<AdminRole, string> = {
-  superadmin: "Суперадмін",
-  editor: "Редактор",
 };
 
 export function hasAdminPermission(role: AdminRole, permission: AdminPermission) {

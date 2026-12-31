@@ -18,8 +18,8 @@ export function publicationState(record: { draft: unknown; published: unknown } 
 }
 
 export default function PublicationPanel({
-  state, dirty, pending,
-}: { state: PublicationState; dirty: boolean; pending: boolean }) {
+  state, dirty, pending, canPublish,
+}: { state: PublicationState; dirty: boolean; pending: boolean; canPublish: boolean }) {
   const hasPublished = state === "published" || state === "changed";
 
   return (
@@ -27,17 +27,18 @@ export default function PublicationPanel({
       <h2 id="publication-title">Публікація</h2>
       <p className={styles.badge} data-state={state}>{publicationLabels[state]}</p>
       {pending && <p role="status">Зачекайте…</p>}
-      {dirty && <p>Збережіть зміни, щоб опублікувати статтю.</p>}
+      {canPublish && dirty && <p>Збережіть зміни, щоб опублікувати статтю.</p>}
+      {!canPublish && <p>Адмін може опублікувати вашу збережену чернетку.</p>}
       {state === "changed" && <p>Читачі бачать останню опубліковану версію.</p>}
       <FormButton tone="primary" type="submit" name="operation" value="save" disabled={pending}>
         Зберегти чернетку
       </FormButton>
-      {(state === "draft" || state === "changed") && (
+      {canPublish && (state === "draft" || state === "changed") && (
         <FormButton type="submit" name="operation" value="publish" disabled={pending || dirty}>
           {state === "changed" ? "Опублікувати зміни" : "Опублікувати"}
         </FormButton>
       )}
-      {hasPublished && <UnpublishButton disabled={pending || dirty} />}
+      {canPublish && hasPublished && <UnpublishButton disabled={pending || dirty} />}
     </aside>
   );
 }
