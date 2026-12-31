@@ -84,8 +84,7 @@
 }
 
 .featured:hover h2 a,
-.row:hover h2 a,
-.back:hover {
+.row:hover h2 a {
   color: var(--purple);
   text-decoration: underline;
   text-underline-offset: 0.16em;
